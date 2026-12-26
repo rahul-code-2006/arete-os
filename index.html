@@ -436,28 +436,10 @@
         <button onclick="closeSettings()" class="flex-1 py-2.5 rounded-xl bg-marble text-xs font-medium text-ash hover:text-ivory transition">Close</button>
         <button onclick="saveSettings()" class="flex-1 py-2.5 rounded-xl bg-bronze hover:bg-bronzeDim text-white font-semibold text-xs transition">Save</button>
       </div>
-    </div>
-  </div>
-
-  <!-- ADD COMMITMENT MODAL -->
-  <div id="addModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="stone-card rounded-2xl w-full max-w-sm p-5 space-y-4">
-      <div>
-        <h3 class="font-serif text-sm tracking-[0.15em] text-ivory uppercase font-bold">New Commitment</h3>
-        <p class="text-xs text-ash mt-1">Add a small, clear promise to yourself for today.</p>
-      </div>
-      <select id="newPillarSelect" class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-bronze">
-        <option value="AUTARCHY">AUTARCHY — Self-Command</option>
-        <option value="SOMA">SOMA — Physical Excellence</option>
-        <option value="SOPHIA">SOPHIA — Intellectual Depth</option>
-        <option value="ATARAXIA">ATARAXIA — Emotional Mastery</option>
-        <option value="ERGON">ERGON — Purpose & Output</option>
-      </select>
-      <input id="newHabitTitle" type="text" placeholder="e.g., Read 15 pages of Meditations"
-        class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-ash/60 focus:outline-none focus:border-bronze">
-      <div class="flex gap-2">
-        <button onclick="closeAddModal()" class="flex-1 py-2.5 rounded-xl bg-marble text-xs font-medium text-ash hover:text-ivory transition">Cancel</button>
-        <button onclick="addCommitment()" class="flex-1 py-2.5 rounded-xl bg-bronze hover:bg-bronzeDim text-white font-semibold text-xs transition">Add</button>
+      <div class="pt-3 border-t border-black/5">
+        <button onclick="resetAllData()" class="w-full py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 text-xs font-semibold transition">
+          Reset All Data to Zero
+        </button>
       </div>
     </div>
   </div>
@@ -483,34 +465,30 @@
     let timerInterval = null;
 
     const defaultState = {
-      totalXP: 520,
-      streak: 12,
-      priorities: [
-        { id: 1, pillar: 'AUTARCHY', title: 'No reflexive scrolling before 10:00 AM', done: true, skipped: false },
-        { id: 2, pillar: 'SOMA', title: 'Purposeful strength session (45m)', done: false, skipped: false },
-        { id: 3, pillar: 'SOPHIA', title: 'Deep work: Pathology review (50m)', done: false, skipped: false },
-      ],
+      totalXP: 0,
+      streak: 0,
+      priorities: [],
       weekDays: [
-        { day: 'M', status: 'done' },
-        { day: 'T', status: 'done' },
-        { day: 'W', status: 'missed' },
-        { day: 'T', status: 'done' },
-        { day: 'F', status: 'today' },
-        { day: 'S', status: 'future' },
+        { day: 'M', status: 'future' },
+        { day: 'T', status: 'future' },
+        { day: 'W', status: 'future' },
+        { day: 'T', status: 'future' },
+        { day: 'F', status: 'future' },
+        { day: 'S', status: 'today' },
         { day: 'S', status: 'future' },
       ],
       pillars: [
-        { name: 'AUTARCHY', sub: 'Self-Command', xp: 140 },
-        { name: 'SOMA', sub: 'Physical Excellence', xp: 90 },
-        { name: 'SOPHIA', sub: 'Intellectual Depth', xp: 165 },
-        { name: 'ATARAXIA', sub: 'Emotional Mastery', xp: 80 },
-        { name: 'ERGON', sub: 'Purpose & Output', xp: 45 },
+        { name: 'AUTARCHY', sub: 'Self-Command', xp: 0 },
+        { name: 'SOMA', sub: 'Physical Excellence', xp: 0 },
+        { name: 'SOPHIA', sub: 'Intellectual Depth', xp: 0 },
+        { name: 'ATARAXIA', sub: 'Emotional Mastery', xp: 0 },
+        { name: 'ERGON', sub: 'Purpose & Output', xp: 0 },
       ],
       friction: {
-        'Avoidance / Scroll': 5,
-        'Low Energy': 2,
-        'Academic Load': 3,
-        'Overthinking': 1,
+        'Avoidance / Scroll': 0,
+        'Low Energy': 0,
+        'Academic Load': 0,
+        'Overthinking': 0,
       },
       checkins: [],
       activeFrictionId: null
@@ -977,13 +955,16 @@
       showToast('Cloud sync settings saved locally.');
     }
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      setTimeout(() => {
-        toast.classList.add('opacity-0');
-      }, 2400);
+    function resetAllData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(defaultState));
+      renderHeader();
+      renderWeekPath();
+      renderPriorities();
+      renderPillars();
+      renderCheckins();
+      closeSettings();
+      showToast('All data reset to zero.');
     }
 
     function dismissWelcome() {
