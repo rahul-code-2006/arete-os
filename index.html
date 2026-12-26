@@ -444,6 +444,33 @@
     </div>
   </div>
 
+  <!-- ADD COMMITMENT MODAL -->
+  <div id="addModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="stone-card rounded-2xl w-full max-w-sm p-5 space-y-4">
+      <div>
+        <h3 class="font-serif text-sm tracking-[0.15em] text-ivory uppercase font-bold">New Commitment</h3>
+        <p class="text-xs text-ash mt-1">Assign a clear, actionable promise to one of your five pillars.</p>
+      </div>
+      <div class="space-y-3">
+        <select id="newPillarSelect"
+          class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-sm text-ivory focus:outline-none focus:border-bronze">
+          <option value="AUTARCHY">AUTARCHY — Self-Command</option>
+          <option value="SOMA">SOMA — Physical Excellence</option>
+          <option value="SOPHIA">SOPHIA — Intellectual Depth</option>
+          <option value="ATARAXIA">ATARAXIA — Emotional Mastery</option>
+          <option value="ERGON">ERGON — Purpose & Output</option>
+        </select>
+        <input id="newHabitTitle" type="text" placeholder="e.g., 45 mins focused study before phone"
+          onkeydown="if(event.key==='Enter') addCommitment()"
+          class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-sm text-ivory placeholder-ash/60 focus:outline-none focus:border-bronze">
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeAddModal()" class="flex-1 py-2.5 rounded-xl bg-marble text-xs font-medium text-ash hover:text-ivory transition">Cancel</button>
+        <button onclick="addCommitment()" class="flex-1 py-2.5 rounded-xl bg-bronze hover:bg-bronzeDim text-white font-semibold text-xs transition">Add</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST NOTIFICATION (Never uses alert()) -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ivory text-white text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
 
@@ -972,6 +999,20 @@
       if (screen && !screen.classList.contains('fade-out')) {
         screen.classList.add('fade-out');
       }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
     }
 
     // Initialize
