@@ -702,8 +702,66 @@
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        pushToCloud();
       } catch (err) {
         console.warn('Could not save state:', err);
+      }
+    }
+
+    // === TWO-WAY CLOUD SYNC (Google Apps Script) ===
+    let _syncTimer = null;
+    function pushToCloud() {
+      const apiUrl = localStorage.getItem('arete_api_url');
+      const apiPin = localStorage.getItem('arete_api_pin');
+      if (!apiUrl || !apiPin) return;
+
+      clearTimeout(_syncTimer);
+      _syncTimer = setTimeout(async () => {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              pin: apiPin,
+              action: 'push_state',
+              state: state
+            })
+          });
+          const data = await res.json();
+          const badge = document.getElementById('syncBadge');
+          if (data && data.ok && badge) {
+            badge.textContent = 'Synced to Cloud';
+          }
+        } catch (err) {
+          console.warn('Cloud push failed:', err);
+        }
+      }, 600);
+    }
+
+    async function pullFromCloud() {
+      const apiUrl = localStorage.getItem('arete_api_url');
+      const apiPin = localStorage.getItem('arete_api_pin');
+      if (!apiUrl || !apiPin) return;
+
+      try {
+        const url = `${apiUrl}?pin=${encodeURIComponent(apiPin)}&action=pull&t=${Date.now()}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.ok && data.state) {
+          state = Object.assign(JSON.parse(JSON.stringify(defaultState)), data.state);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          runDailyRollover();
+          renderHeader();
+          renderWeekPath();
+          renderPriorities();
+          renderPillars();
+          renderCheckins();
+          const badge = document.getElementById('syncBadge');
+          if (badge) badge.textContent = 'Synced to Cloud';
+          showToast('Synced from Google Sheets.');
+        }
+      } catch (err) {
+        console.warn('Cloud pull failed:', err);
       }
     }
 
@@ -1254,7 +1312,8 @@
       localStorage.setItem('arete_api_url', document.getElementById('apiUrlInput').value.trim());
       localStorage.setItem('arete_api_pin', document.getElementById('apiPinInput').value.trim());
       closeSettings();
-      showToast('Cloud sync settings saved locally.');
+      pullFromCloud();
+      showToast('Cloud sync settings saved.');
     }
 
     function resetAllData() {
@@ -1489,6 +1548,7 @@
       renderPriorities();
       renderPillars();
       renderCheckins();
+      pullFromCloud();
       // Auto-fade the welcome screen after 2.2s
       setTimeout(dismissWelcome, 2200);
     });
