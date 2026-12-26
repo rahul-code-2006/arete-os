@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#F7F5F0">
+  <title>ARETE OS — The Architecture of Your Becoming</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond for Refined Classical Headings & Plus Jakarta Sans for UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#F7F5F0',      /* Warm Alabaster Canvas */
+            slateStone: '#FFFFFF',    /* Pure Marble Surface */
+            marble: '#EFECE4',        /* Soft Limestone Tint */
+            bronze: '#9A6F2D',        /* Burnished Antique Bronze */
+            bronzeDim: '#7A561F',
+            ash: '#6B6861',           /* Warm Slate Ink */
+            ivory: '#1E1D1B',         /* Deep Charcoal Text */
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Refined Alabaster & Marble Light Theme with Immersive Stoic Backdrop */
+    body {
+      background-color: #F4F1EA;
+      color: #1E1D1B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(154, 111, 45, 0.08), transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(154, 111, 45, 0.07), transparent 46%),
+        radial-gradient(rgba(30, 29, 27, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      pointer-events: none;
+    }
+
+    .stone-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(154, 111, 45, 0.16);
+      box-shadow: 0 10px 30px -12px rgba(30, 29, 27, 0.08), 0 1px 2px rgba(30, 29, 27, 0.04);
+    }
+
+    .stone-card-subtle {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(30, 29, 27, 0.06);
+      box-shadow: 0 4px 18px -10px rgba(30, 29, 27, 0.06);
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #7A561F 0%, #9A6F2D 55%, #C49A52 100%);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Welcome Splash Fade Animation */
+    #welcomeScreen {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+    #welcomeScreen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    @keyframes riseFade {
+      0% { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-rise {
+      animation: riseFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-rise-delay {
+      opacity: 0;
+      animation: riseFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+  </style>
+</head>
+<body class="pb-24 antialiased selection:bg-bronze/20 selection:text-ivory">
+
+  <!-- WELCOME SPLASH SCREEN (Fades out automatically or on tap) -->
+  <div id="welcomeScreen" onclick="dismissWelcome()" class="fixed inset-0 z-[100] bg-[#F4F1EA] flex flex-col items-center justify-center px-6 text-center cursor-pointer">
+    <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 42%, rgba(154, 111, 45, 0.14), transparent 58%);"></div>
+    <div class="relative z-10 flex flex-col items-center max-w-sm">
+      <!-- Personalised ARETE Laurel & 'A' Crest -->
+      <div class="animate-rise w-20 h-20 rounded-2xl bg-white/95 border border-bronze/35 shadow-lg shadow-bronze/10 flex items-center justify-center mb-6">
+        <svg class="w-12 h-12 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3L4 8h16L12 3z" />
+          <path d="M6 10v8M10 10v8M14 10v8M18 10v8" />
+          <path d="M3 18h18M2 21h20" />
+        </svg>
+      </div>
+      <h1 class="animate-rise font-serif text-3xl sm:text-4xl font-bold tracking-[0.2em] text-ivory">
+        ARETE <span class="text-bronze">OS</span>
+      </h1>
+      <div class="animate-rise-delay w-12 h-[1px] bg-bronze/60 my-4"></div>
+      <p class="animate-rise-delay font-serif italic text-lg text-ash leading-relaxed">
+        “Become someone whose word to himself means something.”
+      </p>
+      <p class="animate-rise-delay mt-6 text-[10px] uppercase tracking-[0.24em] text-bronze/80 font-semibold">
+        Tap anywhere to enter
+      </p>
+    </div>
+  </div>
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-[#F7F5F0]/88 backdrop-blur-lg border-b border-bronze/15 px-4 sm:px-6 py-3">
+    <div class="max-w-xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <!-- Personalised Laurel & Monogram A Crest -->
+        <div class="w-9 h-9 rounded-xl bg-white border border-bronze/30 shadow-sm flex items-center justify-center">
+          <svg class="w-5 h-5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L4 8h16L12 3z" />
+            <path d="M6 10v8M10 10v8M14 10v8M18 10v8" />
+            <path d="M3 18h18M2 21h20" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif text-lg font-bold tracking-[0.14em] text-ivory leading-none">ARETE <span class="text-bronze">OS</span></h1>
+          <p class="text-[9px] uppercase tracking-[0.22em] text-ash mt-0.5">Stoic Command Center</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-black/5 shadow-sm text-[11px] font-semibold text-ivory">
+          <span class="text-bronze">▲</span>
+          <span id="streakCount">12</span><span class="text-ash font-normal">d</span>
+        </div>
+        <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-bronze/10 border border-bronze/20 text-[11px] font-semibold text-bronze">
+          <span id="headerXP">520</span> <span class="text-[9px] tracking-wider uppercase">XP</span>
+        </div>
+        <button onclick="openSettings()" class="w-8 h-8 rounded-full bg-white border border-black/10 hover:border-bronze/40 flex items-center justify-center text-ash hover:text-bronze shadow-sm transition" title="Cloud Sync Settings">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+
+    <!-- ==================== TAB 1: TODAY ==================== -->
+    <section id="tab-today" class="tab-pane space-y-5">
+
+      <!-- Daily Command Hero Card -->
+      <div class="stone-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+        <!-- Subtle Stoic Marble Statue Watermark -->
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Marcus_Aurelius_Metropolitan_Museum.jpg/500px-Marcus_Aurelius_Metropolitan_Museum.jpg"
+          onerror="this.onerror=null;this.src='https://placehold.co/320x420/EFECE4/9A6F2D?text=ARETE';"
+          alt="Stoic Marble Bust"
+          class="absolute right-0 bottom-0 h-full w-40 sm:w-48 object-cover object-top opacity-20 mix-blend-multiply pointer-events-none select-none"
+          style="mask-image: linear-gradient(to left, rgba(0,0,0,0.9) 25%, transparent 100%); -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.9) 25%, transparent 100%);"
+        />
+        <div class="absolute -right-6 -bottom-8 w-36 h-36 rounded-full bg-bronze/10 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 pr-12 sm:pr-20">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="inline-flex items-center gap-2">
+              <span class="w-5 h-[1px] bg-bronze"></span>
+              <p class="font-sans text-[10px] tracking-[0.26em] text-bronze uppercase font-semibold">Daily Command</p>
+            </div>
+            <button onclick="nextQuote()" class="text-[10px] uppercase tracking-[0.14em] text-ash hover:text-bronze bg-white/85 border border-bronze/20 px-3 py-1 rounded-full shadow-sm transition active:scale-95">
+              Next ↻
+            </button>
+          </div>
+          <p id="quoteText" class="font-serif italic font-semibold text-2xl sm:text-[26px] text-ivory leading-snug tracking-[0.005em]">
+            "First say to yourself what you would be; and then do what you have to do."
+          </p>
+          <p id="quoteAuthor" class="text-xs text-ash mt-3.5 tracking-wide font-medium">— Epictetus · <span class="text-bronze">Discourses</span></p>
+        </div>
+      </div>
+
+      <!-- Pathlete-Style 7-Day Path -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-xs uppercase tracking-[0.16em] text-ash font-medium">This Week's Campaign</h2>
+          <span class="text-xs text-bronze font-medium" id="weekProgressText">80% Consistency</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1.5 sm:gap-2.5" id="weekPath">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Today's 3 Priorities -->
+      <div class="stone-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-black/5 pb-3">
+          <div>
+            <h2 class="font-serif text-sm tracking-[0.15em] text-ivory uppercase">Today's Commitments</h2>
+            <p class="text-xs text-ash mt-0.5">Tap to complete, or log friction if missed.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs px-2.5 py-1 rounded-full bg-bronze/10 text-bronze font-semibold" id="completedCount">1 / 3</span>
+            <button onclick="openAddModal()" class="w-7 h-7 rounded-full bg-bronze hover:bg-bronzeDim text-white flex items-center justify-center text-sm font-bold shadow-sm transition active:scale-95" title="Add Commitment">+</button>
+          </div>
+        </div>
+
+        <div id="prioritiesList" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Built-in Deep Focus Timer (Awards Sophia XP) -->
+      <div class="stone-card-subtle rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <p class="font-serif text-[10px] tracking-[0.2em] text-bronze uppercase font-semibold">Deep Work Citadel</p>
+            <div class="flex gap-1">
+              <button onclick="setTimerPreset(15)" class="preset-btn text-[10px] px-2 py-0.5 rounded-full bg-obsidian border border-black/10 text-ash hover:text-ivory transition" data-min="15">15m</button>
+              <button onclick="setTimerPreset(25)" class="preset-btn text-[10px] px-2 py-0.5 rounded-full bg-bronze text-white border border-bronze transition" data-min="25">25m</button>
+              <button onclick="setTimerPreset(50)" class="preset-btn text-[10px] px-2 py-0.5 rounded-full bg-obsidian border border-black/10 text-ash hover:text-ivory transition" data-min="50">50m</button>
+            </div>
+          </div>
+          <div class="flex items-baseline gap-2 mt-1.5">
+            <span id="timerDisplay" class="font-serif text-2xl sm:text-3xl text-ivory font-semibold tracking-wider">25:00</span>
+            <span id="timerStatus" class="text-[11px] text-ash">Ready · +25 XP</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleTimer()" id="timerBtn" class="px-4 py-2 rounded-xl bg-bronze hover:bg-bronzeDim text-white text-xs font-semibold tracking-wide shadow-sm transition active:scale-95">
+            Start
+          </button>
+          <button onclick="resetTimer()" class="px-3 py-2 rounded-xl bg-obsidian border border-black/10 text-xs text-ash hover:text-ivory transition">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Minute Evening Check-In -->
+      <div class="stone-card-subtle rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-xs tracking-[0.18em] text-bronze uppercase font-semibold">2-Minute Check-In</h3>
+          <span class="text-[11px] text-ash" id="syncBadge">Local Memory Active</span>
+        </div>
+        <div class="space-y-2.5">
+          <input id="checkinDistraction" type="text" placeholder="What pulled you off course today?"
+            class="w-full bg-obsidian/80 border border-black/10 rounded-xl px-3.5 py-2.5 text-sm text-ivory placeholder-ash/70 focus:outline-none focus:border-bronze focus:bg-white transition">
+          <input id="checkinFix" type="text" placeholder="One small environmental tweak for tomorrow..."
+            class="w-full bg-obsidian/80 border border-black/10 rounded-xl px-3.5 py-2.5 text-sm text-ivory placeholder-ash/70 focus:outline-none focus:border-bronze focus:bg-white transition">
+          <button onclick="saveDailyCheckin()"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-bronzeDim via-bronze to-bronze hover:opacity-95 text-white font-semibold text-sm tracking-wide shadow-md shadow-bronze/20 transition active:scale-[0.99]">
+            Log Daily Review
+          </button>
+        </div>
+        <div id="recentCheckins" class="space-y-2 pt-1 hidden">
+          <p class="text-[10px] uppercase tracking-[0.16em] text-ash font-medium">Recent Reflections</p>
+          <div id="recentCheckinsList" class="space-y-1.5"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 2: RANKS (5 PILLARS) ==================== -->
+    <section id="tab-ranks" class="tab-pane hidden space-y-5">
+
+      <!-- Overall Ascent Summary -->
+      <div class="stone-card rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="font-serif text-[11px] tracking-[0.2em] text-bronze uppercase">Current Standing</p>
+            <h2 id="overallTierTitle" class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Stoic Tier II</h2>
+            <p id="overallTierSub" class="text-xs text-ash mt-1">520 XP · 80 XP to Tier III</p>
+          </div>
+          <div class="w-16 h-16 rounded-full border-2 border-bronze/60 bg-obsidian flex flex-col items-center justify-center shadow-inner">
+            <span id="overallTierNumeral" class="font-serif text-lg text-bronze font-bold">II</span>
+            <span class="text-[9px] uppercase tracking-widest text-ash">Rank</span>
+          </div>
+        </div>
+        <div class="h-1.5 w-full rounded-full bg-marble overflow-hidden">
+          <div id="overallTierBar" class="h-full progress-bar-fill rounded-full" style="width: 40%"></div>
+        </div>
+      </div>
+
+      <!-- Five Pillars Progress Cards -->
+      <div class="space-y-3" id="pillarsContainer">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Failure-as-Data Breakdown -->
+      <div class="stone-card-subtle rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif text-xs tracking-[0.18em] text-ivory uppercase">Friction Telemetry (30 Days)</h3>
+          <span class="text-[11px] text-ash">Failures = Data</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="frictionStats">
+          <!-- Populated by JS -->
+        </div>
+        <button onclick="copyWeeklyReport()"
+          class="w-full mt-2 py-2.5 rounded-xl bg-obsidian border border-bronze/30 hover:bg-bronze/10 text-bronze text-xs font-semibold tracking-wider uppercase transition active:scale-[0.99]">
+          Copy Weekly Report
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ==================== TAB 3: COACH ==================== -->
+    <section id="tab-coach" class="tab-pane hidden space-y-4">
+      <div class="stone-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-bronze/15 to-bronze/5 border border-bronze/30 flex items-center justify-center shrink-0">
+          <span class="font-serif text-lg text-bronze font-bold">Α</span>
+        </div>
+        <div>
+          <h2 class="font-serif text-sm tracking-[0.18em] text-ivory uppercase font-semibold">Ask ARETE</h2>
+          <p class="text-xs text-ash mt-0.5">Evidence-based behavioral coach synced with your live XP & friction logs.</p>
+        </div>
+      </div>
+
+      <!-- Quick Prompt Chips -->
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button onclick="sendQuickPrompt('What is my biggest friction pattern?')" class="shrink-0 text-[11px] font-medium px-3 py-1.5 rounded-full bg-white border border-bronze/25 text-bronze hover:bg-bronze hover:text-white shadow-sm transition">
+          Friction Pattern
+        </button>
+        <button onclick="sendQuickPrompt('Give me a Minimum Viable Day')" class="shrink-0 text-[11px] font-medium px-3 py-1.5 rounded-full bg-white border border-bronze/25 text-bronze hover:bg-bronze hover:text-white shadow-sm transition">
+          Minimum Viable Day
+        </button>
+        <button onclick="sendQuickPrompt('Review my week so far')" class="shrink-0 text-[11px] font-medium px-3 py-1.5 rounded-full bg-white border border-bronze/25 text-bronze hover:bg-bronze hover:text-white shadow-sm transition">
+          Weekly Review
+        </button>
+      </div>
+
+      <!-- Chat Feed -->
+      <div id="chatFeed" class="stone-card-subtle rounded-2xl p-4 space-y-3 min-h-[280px] max-h-[50vh] overflow-y-auto no-scrollbar">
+        <div class="flex justify-start">
+          <div class="max-w-[85%] bg-obsidian/90 border border-black/5 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-ivory/90 leading-relaxed">
+            Stand by, architect. Ask about your <span class="text-bronze font-medium">friction patterns</span>, request a <span class="text-bronze font-medium">Minimum Viable Day</span>, or run a quick review against your live logs.
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Box -->
+      <form onsubmit="handleChatSubmit(event)" class="flex gap-2 pt-1">
+        <input id="chatInput" type="text" placeholder="Ask your behavioral coach..."
+          class="flex-1 bg-white border border-black/10 rounded-xl px-4 py-3 text-sm text-ivory placeholder-ash/70 shadow-sm focus:outline-none focus:border-bronze transition">
+        <button type="submit"
+          class="px-4 py-3 rounded-xl bg-bronze hover:bg-bronzeDim text-white font-semibold shadow-sm transition active:scale-95">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR (Mobile-first PWA feel) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t border-black/5 px-6 py-2.5 pb-[max(0.6rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
+    <div class="max-w-md mx-auto flex items-center justify-around">
+      <button onclick="switchTab('today')" data-tab="today" class="nav-btn flex flex-col items-center gap-1 text-bronze transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+        </svg>
+        <span class="text-[10px] tracking-wider uppercase font-medium">Today</span>
+      </button>
+
+      <button onclick="switchTab('ranks')" data-tab="ranks" class="nav-btn flex flex-col items-center gap-1 text-ash hover:text-ivory transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span class="text-[10px] tracking-wider uppercase font-medium">Pillars</span>
+      </button>
+
+      <button onclick="switchTab('coach')" data-tab="coach" class="nav-btn flex flex-col items-center gap-1 text-ash hover:text-ivory transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+        <span class="text-[10px] tracking-wider uppercase font-medium">Coach</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- FRICTION TAG MODAL (Failure-as-Data) -->
+  <div id="frictionModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="stone-card rounded-2xl w-full max-w-sm p-5 space-y-4">
+      <div>
+        <h3 class="font-serif text-sm tracking-[0.15em] text-ivory uppercase font-bold">Log Friction Data</h3>
+        <p class="text-xs text-ash mt-1">A miss is data, not a character defect. Select the primary cause:</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="logFriction('Avoidance / Scroll')" class="p-3 rounded-xl bg-obsidian border border-black/10 text-xs font-medium text-ivory hover:border-bronze transition">Avoidance / Scroll</button>
+        <button onclick="logFriction('Low Energy')" class="p-3 rounded-xl bg-obsidian border border-black/10 text-xs font-medium text-ivory hover:border-bronze transition">Low Energy</button>
+        <button onclick="logFriction('Academic Load')" class="p-3 rounded-xl bg-obsidian border border-black/10 text-xs font-medium text-ivory hover:border-bronze transition">Academic Load</button>
+        <button onclick="logFriction('Overthinking')" class="p-3 rounded-xl bg-obsidian border border-black/10 text-xs font-medium text-ivory hover:border-bronze transition">Overthinking</button>
+      </div>
+      <button onclick="closeFrictionModal()" class="w-full py-2 text-xs text-ash hover:text-ivory transition">Cancel</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL (Connects to your Apps Script API later) -->
+  <div id="settingsModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="stone-card rounded-2xl w-full max-w-sm p-5 space-y-4">
+      <div>
+        <h3 class="font-serif text-sm tracking-[0.15em] text-ivory uppercase font-bold">Cloud Sync Setup</h3>
+        <p class="text-xs text-ash mt-1">Paste your Google Apps Script Web App URL & PIN to sync live with Google Sheets.</p>
+      </div>
+      <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/..."
+        class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-ash/60 focus:outline-none focus:border-bronze">
+      <input id="apiPinInput" type="password" placeholder="APP_PIN (e.g. 2027)"
+        class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-ash/60 focus:outline-none focus:border-bronze">
+      <div class="flex gap-2">
+        <button onclick="closeSettings()" class="flex-1 py-2.5 rounded-xl bg-marble text-xs font-medium text-ash hover:text-ivory transition">Close</button>
+        <button onclick="saveSettings()" class="flex-1 py-2.5 rounded-xl bg-bronze hover:bg-bronzeDim text-white font-semibold text-xs transition">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD COMMITMENT MODAL -->
+  <div id="addModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="stone-card rounded-2xl w-full max-w-sm p-5 space-y-4">
+      <div>
+        <h3 class="font-serif text-sm tracking-[0.15em] text-ivory uppercase font-bold">New Commitment</h3>
+        <p class="text-xs text-ash mt-1">Add a small, clear promise to yourself for today.</p>
+      </div>
+      <select id="newPillarSelect" class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-xs text-ivory focus:outline-none focus:border-bronze">
+        <option value="AUTARCHY">AUTARCHY — Self-Command</option>
+        <option value="SOMA">SOMA — Physical Excellence</option>
+        <option value="SOPHIA">SOPHIA — Intellectual Depth</option>
+        <option value="ATARAXIA">ATARAXIA — Emotional Mastery</option>
+        <option value="ERGON">ERGON — Purpose & Output</option>
+      </select>
+      <input id="newHabitTitle" type="text" placeholder="e.g., Read 15 pages of Meditations"
+        class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-xs text-ivory placeholder-ash/60 focus:outline-none focus:border-bronze">
+      <div class="flex gap-2">
+        <button onclick="closeAddModal()" class="flex-1 py-2.5 rounded-xl bg-marble text-xs font-medium text-ash hover:text-ivory transition">Cancel</button>
+        <button onclick="addCommitment()" class="flex-1 py-2.5 rounded-xl bg-bronze hover:bg-bronzeDim text-white font-semibold text-xs transition">Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION (Never uses alert()) -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ivory text-white text-xs font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300"></div>
+
+  <script>
+    // === CONSTANTS & STATE (Persisted in localStorage) ===
+    const STORAGE_KEY = 'arete_os_state_v1';
+    const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+    const stoicQuotes = [
+      { text: '"First say to yourself what you would be; and then do what you have to do."', author: 'Epictetus', source: 'Discourses' },
+      { text: '"You have power over your mind — not outside events. Realize this, and you will find strength."', author: 'Marcus Aurelius', source: 'Meditations' },
+      { text: '"We suffer more often in imagination than in reality."', author: 'Seneca', source: 'Letters from a Stoic' },
+      { text: '"No man is free who is not master of himself."', author: 'Epictetus', source: 'Fragments' },
+      { text: '"Waste no more time arguing about what a good man should be. Be one."', author: 'Marcus Aurelius', source: 'Meditations' }
+    ];
+    let currentQuoteIdx = 0;
+    let timerPresetMinutes = 25;
+    let timerSeconds = 25 * 60;
+    let timerInterval = null;
+
+    const defaultState = {
+      totalXP: 520,
+      streak: 12,
+      priorities: [
+        { id: 1, pillar: 'AUTARCHY', title: 'No reflexive scrolling before 10:00 AM', done: true, skipped: false },
+        { id: 2, pillar: 'SOMA', title: 'Purposeful strength session (45m)', done: false, skipped: false },
+        { id: 3, pillar: 'SOPHIA', title: 'Deep work: Pathology review (50m)', done: false, skipped: false },
+      ],
+      weekDays: [
+        { day: 'M', status: 'done' },
+        { day: 'T', status: 'done' },
+        { day: 'W', status: 'missed' },
+        { day: 'T', status: 'done' },
+        { day: 'F', status: 'today' },
+        { day: 'S', status: 'future' },
+        { day: 'S', status: 'future' },
+      ],
+      pillars: [
+        { name: 'AUTARCHY', sub: 'Self-Command', xp: 140 },
+        { name: 'SOMA', sub: 'Physical Excellence', xp: 90 },
+        { name: 'SOPHIA', sub: 'Intellectual Depth', xp: 165 },
+        { name: 'ATARAXIA', sub: 'Emotional Mastery', xp: 80 },
+        { name: 'ERGON', sub: 'Purpose & Output', xp: 45 },
+      ],
+      friction: {
+        'Avoidance / Scroll': 5,
+        'Low Energy': 2,
+        'Academic Load': 3,
+        'Overthinking': 1,
+      },
+      checkins: [],
+      activeFrictionId: null
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...defaultState, ...JSON.parse(saved) };
+        }
+      } catch (err) {
+        console.warn('Could not load saved state:', err);
+      }
+      return JSON.parse(JSON.stringify(defaultState));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save state:', err);
+      }
+    }
+
+    function getRankInfo(xp, step = 100) {
+      const level = Math.floor(xp / step);
+      const numeral = romanNumerals[Math.min(level, romanNumerals.length - 1)];
+      const inLevel = xp % step;
+      return { level: level + 1, numeral, inLevel, step, pct: Math.round((inLevel / step) * 100) };
+    }
+
+    // === RENDER FUNCTIONS ===
+    function renderHeader() {
+      const headerXP = document.getElementById('headerXP');
+      const streakCount = document.getElementById('streakCount');
+      if (headerXP) headerXP.textContent = state.totalXP;
+      if (streakCount) streakCount.textContent = state.streak;
+    }
+
+    function renderWeekPath() {
+      const container = document.getElementById('weekPath');
+      container.innerHTML = state.weekDays.map(d => {
+        let classes = 'bg-white/80 border-black/5 text-ash/60';
+        let content = `<span class="text-xs font-medium">${d.day}</span>`;
+        if (d.status === 'done') {
+          classes = 'bg-bronze/10 border-bronze/40 text-bronze shadow-sm';
+          content = `<span class="text-[11px] font-semibold leading-none">${d.day}</span><span class="w-1 h-1 rounded-full bg-bronze mt-1"></span>`;
+        } else if (d.status === 'missed') {
+          classes = 'bg-red-50/90 border-red-200 text-red-700';
+          content = `<span class="text-[11px] font-semibold leading-none">${d.day}</span><span class="w-1 h-1 rounded-full bg-red-400 mt-1"></span>`;
+        } else if (d.status === 'today') {
+          classes = 'bg-gradient-to-b from-bronze to-bronzeDim border-bronze text-white shadow-md shadow-bronze/30 ring-2 ring-bronze/20';
+          content = `<span class="text-xs font-bold leading-none">${d.day}</span><span class="w-1 h-1 rounded-full bg-white mt-1"></span>`;
+        }
+        return `<div class="h-14 rounded-2xl border flex flex-col items-center justify-center ${classes} transition">${content}</div>`;
+      }).join('');
+    }
+
+    function renderPriorities() {
+      const list = document.getElementById('prioritiesList');
+      list.innerHTML = state.priorities.map(p => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-obsidian/60 border ${p.done ? 'border-bronze/35' : 'border-black/5'} transition">
+          <button onclick="togglePriority(${p.id})" class="flex items-center gap-3 flex-1 text-left">
+            <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${p.done ? 'bg-bronze border-bronze text-white' : 'border-black/20 bg-white'}">
+              ${p.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+            </div>
+            <div>
+              <p class="text-[10px] tracking-[0.16em] text-bronze uppercase font-semibold">${p.pillar}</p>
+              <p class="text-sm ${p.done ? 'line-through text-ash' : 'text-ivory'} transition">${p.title}</p>
+              ${p.skipped ? '<span class="text-[10px] text-red-700">Logged as friction data</span>' : ''}
+            </div>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            ${!p.done ? `<button onclick="openFrictionModal(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10 text-[11px] font-medium text-ash hover:text-ivory transition">Skip</button>` : '<span class="text-[11px] text-bronze font-semibold mr-1">+10 XP</span>'}
+            <button onclick="deletePriority(${p.id})" title="Remove" class="w-6 h-6 rounded-md text-ash/50 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition text-sm leading-none">×</button>
+          </div>
+        </div>
+      `).join('');
+
+      const doneCount = state.priorities.filter(p => p.done).length;
+      const total = state.priorities.length;
+      document.getElementById('completedCount').textContent = `${doneCount} / ${total}`;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      document.getElementById('weekProgressText').textContent = `${pct}% Today`;
+    }
+
+    function renderPillars() {
+      const overall = getRankInfo(state.totalXP, 300);
+      document.getElementById('overallTierTitle').textContent = `Stoic Tier ${overall.numeral}`;
+      document.getElementById('overallTierSub').textContent = `${state.totalXP} XP · ${overall.step - overall.inLevel} XP to Next Tier`;
+      document.getElementById('overallTierNumeral').textContent = overall.numeral;
+      document.getElementById('overallTierBar').style.width = `${overall.pct}%`;
+
+      const container = document.getElementById('pillarsContainer');
+      container.innerHTML = state.pillars.map(p => {
+        const info = getRankInfo(p.xp, 100);
+        return `
+          <div class="stone-card rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-serif text-sm tracking-[0.14em] text-ivory font-semibold">${p.name}</h3>
+                <p class="text-[11px] text-ash">${p.sub}</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="quickLogPillar('${p.name}')" class="text-[11px] px-2.5 py-1 rounded-full bg-obsidian border border-black/10 text-bronze font-semibold hover:bg-bronze hover:text-white transition active:scale-95">
+                  +10 XP
+                </button>
+                <div class="text-right min-w-[68px]">
+                  <span class="text-xs font-semibold text-bronze">Rank ${info.numeral}</span>
+                  <p class="text-[10px] text-ash">${info.inLevel} / ${info.step} XP</p>
+                </div>
+              </div>
+            </div>
+            <div class="h-1.5 w-full rounded-full bg-marble overflow-hidden">
+              <div class="h-full progress-bar-fill rounded-full" style="width: ${info.pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const frictionEl = document.getElementById('frictionStats');
+      frictionEl.innerHTML = Object.entries(state.friction).map(([tag, count]) => `
+        <div class="bg-obsidian/80 border border-black/5 rounded-xl p-3">
+          <p class="text-lg font-serif text-ivory font-semibold">${count}</p>
+          <p class="text-[10px] text-ash mt-0.5 leading-tight">${tag}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderCheckins() {
+      const wrap = document.getElementById('recentCheckins');
+      const list = document.getElementById('recentCheckinsList');
+      if (!state.checkins || state.checkins.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      list.innerHTML = state.checkins.slice(0, 3).map(c => `
+        <div class="p-2.5 rounded-xl bg-obsidian/70 border border-black/5 text-xs">
+          <div class="flex items-center justify-between text-[10px] text-ash mb-0.5">
+            <span class="text-bronze font-medium">${c.date}</span>
+          </div>
+          ${c.distraction ? `<p class="text-ivory/80"><span class="text-ash">Drift:</span> ${c.distraction}</p>` : ''}
+          ${c.fix ? `<p class="text-ivory/90"><span class="text-bronze">Fix:</span> ${c.fix}</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // === INTERACTIONS ===
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('text-ash');
+          btn.classList.add('text-bronze');
+        } else {
+          btn.classList.remove('text-bronze');
+          btn.classList.add('text-ash');
+        }
+      });
+    }
+
+    function togglePriority(id) {
+      const p = state.priorities.find(x => x.id === id);
+      if (!p) return;
+      p.done = !p.done;
+      p.skipped = false;
+      addXP(p.pillar, p.done ? 10 : -10);
+      saveState();
+      renderPriorities();
+      renderPillars();
+      renderHeader();
+      showToast(p.done ? `Completed · +10 XP (${p.pillar})` : 'Commitment unchecked');
+    }
+
+    function deletePriority(id) {
+      state.priorities = state.priorities.filter(x => x.id !== id);
+      saveState();
+      renderPriorities();
+      showToast('Commitment removed');
+    }
+
+    function addXP(pillarName, amount) {
+      state.totalXP = Math.max(0, state.totalXP + amount);
+      const pillar = state.pillars.find(x => x.name === pillarName);
+      if (pillar) {
+        const beforeRank = getRankInfo(pillar.xp, 100).level;
+        pillar.xp = Math.max(0, pillar.xp + amount);
+        const afterRank = getRankInfo(pillar.xp, 100).level;
+        if (afterRank > beforeRank) {
+          showToast(`${pillarName} ascended to Rank ${romanNumerals[Math.min(afterRank - 1, 9)]}!`);
+        }
+      }
+      renderHeader();
+    }
+
+    function quickLogPillar(pillarName) {
+      addXP(pillarName, 10);
+      saveState();
+      renderPillars();
+      showToast(`+10 XP logged to ${pillarName}`);
+    }
+
+    function nextQuote() {
+      currentQuoteIdx = (currentQuoteIdx + 1) % stoicQuotes.length;
+      const q = stoicQuotes[currentQuoteIdx];
+      document.getElementById('quoteText').textContent = q.text;
+      document.getElementById('quoteAuthor').innerHTML = `— ${q.author} · <span class="text-bronze/90">${q.source}</span>`;
+    }
+
+    function openAddModal() {
+      const modal = document.getElementById('addModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddModal() {
+      const modal = document.getElementById('addModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addCommitment() {
+      const pillar = document.getElementById('newPillarSelect').value;
+      const titleInput = document.getElementById('newHabitTitle');
+      const title = titleInput.value.trim();
+      if (!title) {
+        showToast('Enter a commitment title first.');
+        return;
+      }
+      state.priorities.push({
+        id: Date.now(),
+        pillar,
+        title,
+        done: false,
+        skipped: false
+      });
+      titleInput.value = '';
+      saveState();
+      closeAddModal();
+      renderPriorities();
+      showToast(`Added to ${pillar}`);
+    }
+
+    function setTimerPreset(minutes) {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerPresetMinutes = minutes;
+      timerSeconds = minutes * 60;
+      updateTimerDisplay();
+      document.getElementById('timerBtn').textContent = 'Start';
+      document.getElementById('timerStatus').textContent = `Ready · +${minutes} XP`;
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const isActive = Number(btn.dataset.min) === minutes;
+        btn.className = isActive
+          ? 'preset-btn text-[10px] px-2 py-0.5 rounded-full bg-bronze text-white border border-bronze transition'
+          : 'preset-btn text-[10px] px-2 py-0.5 rounded-full bg-obsidian border border-black/10 text-ash hover:text-ivory transition';
+      });
+    }
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerBtn');
+      const status = document.getElementById('timerStatus');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Resume';
+        status.textContent = 'Paused';
+        return;
+      }
+      btn.textContent = 'Pause';
+      status.textContent = 'Focusing...';
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        updateTimerDisplay();
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerSeconds = timerPresetMinutes * 60;
+          updateTimerDisplay();
+          btn.textContent = 'Start';
+          status.textContent = 'Complete!';
+          addXP('SOPHIA', timerPresetMinutes);
+          saveState();
+          renderPillars();
+          showToast(`Deep Work Complete · +${timerPresetMinutes} XP (SOPHIA)`);
+        }
+      }, 1000);
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = timerPresetMinutes * 60;
+      updateTimerDisplay();
+      document.getElementById('timerBtn').textContent = 'Start';
+      document.getElementById('timerStatus').textContent = `Ready · +${timerPresetMinutes} XP`;
+    }
+
+    function openFrictionModal(id) {
+      state.activeFrictionId = id;
+      const modal = document.getElementById('frictionModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFrictionModal() {
+      const modal = document.getElementById('frictionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function logFriction(tag) {
+      const p = state.priorities.find(x => x.id === state.activeFrictionId);
+      if (p) {
+        p.skipped = true;
+        p.done = false;
+      }
+      state.friction[tag] = (state.friction[tag] || 0) + 1;
+      saveState();
+      renderPriorities();
+      renderPillars();
+      closeFrictionModal();
+      showToast(`Friction logged: ${tag}`);
+    }
+
+    function saveDailyCheckin() {
+      const d = document.getElementById('checkinDistraction');
+      const f = document.getElementById('checkinFix');
+      if (!d.value.trim() && !f.value.trim()) {
+        showToast('Write at least one brief line first.');
+        return;
+      }
+      const dateStr = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+      state.checkins.unshift({ date: dateStr, distraction: d.value.trim(), fix: f.value.trim() });
+      state.checkins = state.checkins.slice(0, 10);
+      addXP('ATARAXIA', 10);
+      saveState();
+      renderCheckins();
+      renderPillars();
+      d.value = '';
+      f.value = '';
+      showToast('Review saved · +10 XP (ATARAXIA)');
+    }
+
+    function copyWeeklyReport() {
+      const done = state.priorities.filter(p => p.done).length;
+      const total = state.priorities.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      const topFriction = Object.entries(state.friction).sort((a, b) => b[1] - a[1])[0];
+      const report = [
+        `ARETE OS — Weekly Report`,
+        `Total XP: ${state.totalXP} | Streak: ${state.streak}d`,
+        `Today's Commitments: ${done}/${total} (${pct}%)`,
+        `Top Friction: ${topFriction[0]} (${topFriction[1]} logs)`,
+        ...state.pillars.map(p => `- ${p.name}: ${p.xp} XP`)
+      ].join('\n');
+
+      const ta = document.createElement('textarea');
+      ta.value = report;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Weekly report copied to clipboard');
+    }
+
+    function buildLocalCoachReply(msg) {
+      const m = msg.toLowerCase();
+      const topFriction = Object.entries(state.friction).sort((a, b) => b[1] - a[1])[0];
+      const lowestPillar = [...state.pillars].sort((a, b) => a.xp - b.xp)[0];
+      const done = state.priorities.filter(p => p.done).length;
+      const total = state.priorities.length;
+
+      if (m.includes('friction') || m.includes('pattern') || m.includes('scroll')) {
+        return `Your #1 logged obstacle is <span class="text-bronze font-medium">${topFriction[0]}</span> (${topFriction[1]} times). Don't rely on willpower tonight—add physical friction (phone across the room or app limit) before the urge hits.`;
+      }
+      if (m.includes('minimum') || m.includes('viable') || m.includes('tired')) {
+        return `Minimum Viable Day activated: pick just 1 undone commitment, shrink it to <span class="text-bronze font-medium">15 minutes</span>, and mark it complete. Preserving the streak beats chasing perfection.`;
+      }
+      if (m.includes('review') || m.includes('week')) {
+        return `Today you're at <span class="text-bronze font-medium">${done}/${total}</span> commitments with <span class="text-bronze font-medium">${state.totalXP} total XP</span>. Your lowest pillar is <span class="text-bronze font-medium">${lowestPillar.name}</span> (${lowestPillar.xp} XP)—give it one small promise tomorrow.`;
+      }
+      return `Looking at your live state (${state.totalXP} XP, lowest pillar: <span class="text-bronze font-medium">${lowestPillar.name}</span>): lower the activation energy until starting feels trivially easy, then execute without negotiating.`;
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const msg = input.value.trim();
+      if (!msg) return;
+
+      const feed = document.getElementById('chatFeed');
+      feed.innerHTML += `
+        <div class="flex justify-end">
+          <div class="max-w-[85%] bg-bronze text-white font-medium rounded-2xl rounded-tr-sm px-4 py-2.5 text-sm shadow-sm">${msg}</div>
+        </div>
+      `;
+      input.value = '';
+      feed.scrollTop = feed.scrollHeight;
+
+      const apiUrl = localStorage.getItem('arete_api_url');
+      const apiPin = localStorage.getItem('arete_api_pin');
+
+      if (apiUrl && apiPin) {
+        fetch(apiUrl, {
+          method: 'POST',
+          body: JSON.stringify({ action: 'ask_coach', pin: apiPin, message: msg })
+        })
+          .then(r => r.json())
+          .then(data => appendCoachReply(data.reply || buildLocalCoachReply(msg)))
+          .catch(() => appendCoachReply(buildLocalCoachReply(msg)));
+      } else {
+        setTimeout(() => appendCoachReply(buildLocalCoachReply(msg)), 350);
+      }
+    }
+
+    function appendCoachReply(htmlText) {
+      const feed = document.getElementById('chatFeed');
+      feed.innerHTML += `
+        <div class="flex justify-start">
+          <div class="max-w-[85%] bg-obsidian/90 border border-black/5 rounded-2xl rounded-tl-sm px-4 py-3 text-sm text-ivory/90 leading-relaxed">${htmlText}</div>
+        </div>
+      `;
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function sendQuickPrompt(text) {
+      document.getElementById('chatInput').value = text;
+      handleChatSubmit(new Event('submit'));
+    }
+
+    function openSettings() {
+      document.getElementById('apiUrlInput').value = localStorage.getItem('arete_api_url') || '';
+      document.getElementById('apiPinInput').value = localStorage.getItem('arete_api_pin') || '';
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettings() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSettings() {
+      localStorage.setItem('arete_api_url', document.getElementById('apiUrlInput').value.trim());
+      localStorage.setItem('arete_api_pin', document.getElementById('apiPinInput').value.trim());
+      closeSettings();
+      showToast('Cloud sync settings saved locally.');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function dismissWelcome() {
+      const screen = document.getElementById('welcomeScreen');
+      if (screen && !screen.classList.contains('fade-out')) {
+        screen.classList.add('fade-out');
+      }
+    }
+
+    // Initialize
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeader();
+      renderWeekPath();
+      renderPriorities();
+      renderPillars();
+      renderCheckins();
+      // Auto-fade the welcome screen after 2.2s
+      setTimeout(dismissWelcome, 2200);
+    });
+  </script>
+</body>
+</html>
