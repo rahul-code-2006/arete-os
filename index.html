@@ -312,6 +312,61 @@
         <!-- Populated by JS -->
       </div>
 
+      <!-- Rank Hierarchy & XP Economy Guide (Collapsible) -->
+      <details class="stone-card-subtle rounded-2xl p-4 sm:p-5 group">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <div>
+            <h3 class="font-serif text-xs tracking-[0.18em] text-bronze uppercase font-semibold">Rank Hierarchy & XP Economy</h3>
+            <p class="text-[11px] text-ash mt-0.5">How levels, 3-tier tasks, and 2× Recovery Bonus work</p>
+          </div>
+          <span class="text-bronze text-sm transition-transform group-open:rotate-180">▾</span>
+        </summary>
+        <div class="mt-4 pt-3 border-t border-black/5 space-y-4 text-xs text-ivory/90">
+          <!-- 3-Tier XP Summary -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="bg-obsidian/80 border border-black/5 rounded-xl p-2.5 text-center">
+              <p class="text-[10px] uppercase tracking-wider text-ash">Micro</p>
+              <p class="font-serif text-base font-bold text-bronze">+10 XP</p>
+              <p class="text-[9px] text-ash mt-0.5">2-min anchor</p>
+            </div>
+            <div class="bg-obsidian/80 border border-black/5 rounded-xl p-2.5 text-center">
+              <p class="text-[10px] uppercase tracking-wider text-ash">Core</p>
+              <p class="font-serif text-base font-bold text-bronze">+20 XP</p>
+              <p class="text-[9px] text-ash mt-0.5">Standard block</p>
+            </div>
+            <div class="bg-obsidian/80 border border-black/5 rounded-xl p-2.5 text-center">
+              <p class="text-[10px] uppercase tracking-wider text-ash">Deep</p>
+              <p class="font-serif text-base font-bold text-bronze">+35 XP</p>
+              <p class="text-[9px] text-ash mt-0.5">Boss fight</p>
+            </div>
+          </div>
+
+          <!-- 2x Recovery Note -->
+          <div class="p-3 rounded-xl bg-bronze/10 border border-bronze/25 text-[11px] leading-relaxed">
+            <span class="font-semibold text-bronze">2× Recovery Bonus:</span> Toggle <em>Recovery</em> when creating or returning to a pillar after missing it. You earn double XP on completion to break the "all-or-nothing" spiral.
+          </div>
+
+          <!-- 7-Tier Ladder -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] uppercase tracking-[0.16em] text-ash font-semibold">7-Tier Pillar Ladder</p>
+            <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+              <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-obsidian/70"><span>I · Novice</span><span class="text-ash">0–99</span></div>
+              <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-obsidian/70"><span>II · Initiate</span><span class="text-ash">100–249</span></div>
+              <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-obsidian/70"><span>III · Practised</span><span class="text-ash">250–499</span></div>
+              <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-obsidian/70"><span>IV · Disciplined</span><span class="text-ash">500–849</span></div>
+              <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-obsidian/70"><span>V · Sovereign</span><span class="text-ash">850–1,299</span></div>
+              <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-obsidian/70"><span>VI · Adept</span><span class="text-ash">1,300–1,849</span></div>
+              <div class="flex justify-between px-2.5 py-1.5 rounded-lg bg-bronze/10 border border-bronze/25 col-span-2"><span class="font-semibold text-bronze">VII · Arete</span><span class="text-bronze font-semibold">1,850+ XP</span></div>
+            </div>
+          </div>
+
+          <!-- Year-end Targets -->
+          <p class="text-[11px] text-ash leading-relaxed">
+            <strong class="text-ivory">Good Dec 2027 targets:</strong> Autarchy & Sophia → <span class="text-bronze font-medium">VI</span> · Soma → <span class="text-bronze font-medium">V</span> · Ataraxia & Ergon → <span class="text-bronze font-medium">IV–V</span>.
+          </p>
+        </div>
+      </details>
+
       <!-- Failure-as-Data Breakdown -->
       <div class="stone-card-subtle rounded-2xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between">
@@ -449,7 +504,7 @@
     <div class="stone-card rounded-2xl w-full max-w-sm p-5 space-y-4">
       <div>
         <h3 class="font-serif text-sm tracking-[0.15em] text-ivory uppercase font-bold">New Commitment</h3>
-        <p class="text-xs text-ash mt-1">Assign a clear, actionable promise to one of your five pillars.</p>
+        <p class="text-xs text-ash mt-1">Assign a clear, actionable promise. XP is awarded on completion, not creation.</p>
       </div>
       <div class="space-y-3">
         <select id="newPillarSelect"
@@ -460,9 +515,35 @@
           <option value="ATARAXIA">ATARAXIA — Emotional Mastery</option>
           <option value="ERGON">ERGON — Purpose & Output</option>
         </select>
+
         <input id="newHabitTitle" type="text" placeholder="e.g., 45 mins focused study before phone"
           onkeydown="if(event.key==='Enter') addCommitment()"
           class="w-full bg-obsidian border border-black/10 rounded-xl px-3.5 py-2.5 text-sm text-ivory placeholder-ash/60 focus:outline-none focus:border-bronze">
+
+        <!-- 3-Tier Effort XP Selector -->
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.16em] text-ash font-semibold mb-1.5">Effort Tier</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectTier(10)" data-tier="10" class="tier-btn py-2 px-2 rounded-xl border border-bronze bg-bronze text-white text-xs font-semibold transition">
+              Micro<span class="block text-[10px] font-normal opacity-90">+10 XP</span>
+            </button>
+            <button type="button" onclick="selectTier(20)" data-tier="20" class="tier-btn py-2 px-2 rounded-xl border border-black/10 bg-obsidian text-ivory text-xs font-semibold transition">
+              Core<span class="block text-[10px] font-normal text-ash">+20 XP</span>
+            </button>
+            <button type="button" onclick="selectTier(35)" data-tier="35" class="tier-btn py-2 px-2 rounded-xl border border-black/10 bg-obsidian text-ivory text-xs font-semibold transition">
+              Deep<span class="block text-[10px] font-normal text-ash">+35 XP</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2x Recovery Bonus Toggle -->
+        <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-bronze/10 border border-bronze/25 cursor-pointer">
+          <div>
+            <p class="text-xs font-semibold text-bronze">2× Recovery Bonus</p>
+            <p class="text-[10px] text-ash">Returning after missing 2+ days</p>
+          </div>
+          <input id="newRecoveryToggle" type="checkbox" class="w-4 h-4 accent-[#9A6F2D] rounded">
+        </label>
       </div>
       <div class="flex gap-2">
         <button onclick="closeAddModal()" class="flex-1 py-2.5 rounded-xl bg-marble text-xs font-medium text-ash hover:text-ivory transition">Cancel</button>
@@ -477,17 +558,17 @@
   <script>
     // === CONSTANTS & STATE (Persisted in localStorage) ===
     const STORAGE_KEY = 'arete_os_state_v1';
-    const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
-
-    const stoicQuotes = [
-      { text: '"First say to yourself what you would be; and then do what you have to do."', author: 'Epictetus', source: 'Discourses' },
-      { text: '"You have power over your mind — not outside events. Realize this, and you will find strength."', author: 'Marcus Aurelius', source: 'Meditations' },
-      { text: '"We suffer more often in imagination than in reality."', author: 'Seneca', source: 'Letters from a Stoic' },
-      { text: '"No man is free who is not master of himself."', author: 'Epictetus', source: 'Fragments' },
-      { text: '"Waste no more time arguing about what a good man should be. Be one."', author: 'Marcus Aurelius', source: 'Meditations' }
+    const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+    const rankTiers = [
+      { numeral: 'I', name: 'Novice', min: 0, max: 100 },
+      { numeral: 'II', name: 'Initiate', min: 100, max: 250 },
+      { numeral: 'III', name: 'Practised', min: 250, max: 500 },
+      { numeral: 'IV', name: 'Disciplined', min: 500, max: 850 },
+      { numeral: 'V', name: 'Sovereign', min: 850, max: 1300 },
+      { numeral: 'VI', name: 'Adept', min: 1300, max: 1850 },
+      { numeral: 'VII', name: 'Arete', min: 1850, max: 2500 },
     ];
-    let currentQuoteIdx = 0;
-    let timerPresetMinutes = 25;
+    let selectedTierXP = 10;
     let timerSeconds = 25 * 60;
     let timerInterval = null;
 
@@ -501,15 +582,15 @@
         { day: 'W', status: 'future' },
         { day: 'T', status: 'future' },
         { day: 'F', status: 'future' },
-        { day: 'S', status: 'today' },
         { day: 'S', status: 'future' },
+        { day: 'S', status: 'today' },
       ],
       pillars: [
-        { name: 'AUTARCHY', sub: 'Self-Command', xp: 0 },
-        { name: 'SOMA', sub: 'Physical Excellence', xp: 0 },
-        { name: 'SOPHIA', sub: 'Intellectual Depth', xp: 0 },
-        { name: 'ATARAXIA', sub: 'Emotional Mastery', xp: 0 },
-        { name: 'ERGON', sub: 'Purpose & Output', xp: 0 },
+        { name: 'AUTARCHY', sub: 'Self-command', xp: 0 },
+        { name: 'SOMA', sub: 'Physical excellence', xp: 0 },
+        { name: 'SOPHIA', sub: 'Intellectual depth', xp: 0 },
+        { name: 'ATARAXIA', sub: 'Emotional mastery', xp: 0 },
+        { name: 'ERGON', sub: 'Purpose & contribution', xp: 0 },
       ],
       friction: {
         'Avoidance / Scroll': 0,
@@ -521,19 +602,28 @@
       activeFrictionId: null
     };
 
-    let state = loadState();
+    const stoicQuotes = [
+      { text: '"First say to yourself what you would be; and then do what you have to do."', author: 'Epictetus', source: 'Discourses' },
+      { text: '"Waste no more time arguing about what a good man should be. Be one."', author: 'Marcus Aurelius', source: 'Meditations' },
+      { text: '"We suffer more often in imagination than in reality."', author: 'Seneca', source: 'Letters from a Stoic' },
+      { text: '"You have power over your mind — not outside events. Realize this, and you will find strength."', author: 'Marcus Aurelius', source: 'Meditations' }
+    ];
+    let currentQuoteIdx = 0;
+    let timerPresetMinutes = 25;
 
     function loadState() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          return { ...defaultState, ...JSON.parse(saved) };
+          return Object.assign(JSON.parse(JSON.stringify(defaultState)), JSON.parse(saved));
         }
       } catch (err) {
         console.warn('Could not load saved state:', err);
       }
       return JSON.parse(JSON.stringify(defaultState));
     }
+
+    let state = loadState();
 
     function saveState() {
       try {
@@ -543,11 +633,34 @@
       }
     }
 
-    function getRankInfo(xp, step = 100) {
-      const level = Math.floor(xp / step);
-      const numeral = romanNumerals[Math.min(level, romanNumerals.length - 1)];
-      const inLevel = xp % step;
-      return { level: level + 1, numeral, inLevel, step, pct: Math.round((inLevel / step) * 100) };
+    function getRankInfo(xp) {
+      let idx = 0;
+      for (let i = rankTiers.length - 1; i >= 0; i--) {
+        if (xp >= rankTiers[i].min) {
+          idx = i;
+          break;
+        }
+      }
+      const tier = rankTiers[idx];
+      const span = tier.max - tier.min;
+      const inLevel = Math.max(0, xp - tier.min);
+      const pct = Math.min(100, Math.round((inLevel / span) * 100));
+      const toNext = Math.max(0, tier.max - xp);
+      return {
+        level: idx + 1,
+        numeral: tier.numeral,
+        name: tier.name,
+        inLevel,
+        span,
+        toNext,
+        pct,
+        isMax: idx === rankTiers.length - 1
+      };
+    }
+
+    function getCommitmentXP(p) {
+      const base = Number(p.baseXP) || 10;
+      return p.recovery ? base * 2 : base;
     }
 
     // === RENDER FUNCTIONS ===
@@ -579,24 +692,31 @@
 
     function renderPriorities() {
       const list = document.getElementById('prioritiesList');
-      list.innerHTML = state.priorities.map(p => `
+      list.innerHTML = state.priorities.map(p => {
+        const xpVal = getCommitmentXP(p);
+        return `
         <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-obsidian/60 border ${p.done ? 'border-bronze/35' : 'border-black/5'} transition">
           <button onclick="togglePriority(${p.id})" class="flex items-center gap-3 flex-1 text-left">
             <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${p.done ? 'bg-bronze border-bronze text-white' : 'border-black/20 bg-white'}">
               ${p.done ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
             </div>
             <div>
-              <p class="text-[10px] tracking-[0.16em] text-bronze uppercase font-semibold">${p.pillar}</p>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <p class="text-[10px] tracking-[0.16em] text-bronze uppercase font-semibold">${p.pillar}</p>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-bronze/10 text-bronze font-semibold">+${xpVal} XP</span>
+                ${p.recovery ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-ivory text-white font-semibold">2×</span>' : ''}
+              </div>
               <p class="text-sm ${p.done ? 'line-through text-ash' : 'text-ivory'} transition">${p.title}</p>
               ${p.skipped ? '<span class="text-[10px] text-red-700">Logged as friction data</span>' : ''}
             </div>
           </button>
           <div class="flex items-center gap-1.5 shrink-0">
-            ${!p.done ? `<button onclick="openFrictionModal(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10 text-[11px] font-medium text-ash hover:text-ivory transition">Skip</button>` : '<span class="text-[11px] text-bronze font-semibold mr-1">+10 XP</span>'}
+            ${!p.done ? `<button onclick="openFrictionModal(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-white border border-black/10 text-[11px] font-medium text-ash hover:text-ivory transition">Skip</button>` : `<span class="text-[11px] text-bronze font-semibold mr-1">+${xpVal} XP</span>`}
             <button onclick="deletePriority(${p.id})" title="Remove" class="w-6 h-6 rounded-md text-ash/50 hover:text-red-600 hover:bg-red-50 flex items-center justify-center transition text-sm leading-none">×</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
 
       const doneCount = state.priorities.filter(p => p.done).length;
       const total = state.priorities.length;
@@ -606,15 +726,17 @@
     }
 
     function renderPillars() {
-      const overall = getRankInfo(state.totalXP, 300);
-      document.getElementById('overallTierTitle').textContent = `Stoic Tier ${overall.numeral}`;
-      document.getElementById('overallTierSub').textContent = `${state.totalXP} XP · ${overall.step - overall.inLevel} XP to Next Tier`;
+      const overall = getRankInfo(Math.floor(state.totalXP / 5));
+      document.getElementById('overallTierTitle').textContent = `Tier ${overall.numeral} · ${overall.name}`;
+      document.getElementById('overallTierSub').textContent = overall.isMax
+        ? `${state.totalXP} Total XP · Maximum Rank Reached`
+        : `${state.totalXP} Total XP · Avg ${Math.floor(state.totalXP / 5)} XP / pillar`;
       document.getElementById('overallTierNumeral').textContent = overall.numeral;
       document.getElementById('overallTierBar').style.width = `${overall.pct}%`;
 
       const container = document.getElementById('pillarsContainer');
       container.innerHTML = state.pillars.map(p => {
-        const info = getRankInfo(p.xp, 100);
+        const info = getRankInfo(p.xp);
         return `
           <div class="stone-card rounded-2xl p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -626,9 +748,9 @@
                 <button onclick="quickLogPillar('${p.name}')" class="text-[11px] px-2.5 py-1 rounded-full bg-obsidian border border-black/10 text-bronze font-semibold hover:bg-bronze hover:text-white transition active:scale-95">
                   +10 XP
                 </button>
-                <div class="text-right min-w-[68px]">
-                  <span class="text-xs font-semibold text-bronze">Rank ${info.numeral}</span>
-                  <p class="text-[10px] text-ash">${info.inLevel} / ${info.step} XP</p>
+                <div class="text-right min-w-[82px]">
+                  <span class="text-xs font-semibold text-bronze">${info.numeral} · ${info.name}</span>
+                  <p class="text-[10px] text-ash">${p.xp} XP ${info.isMax ? '(MAX)' : `· ${info.toNext} left`}</p>
                 </div>
               </div>
             </div>
@@ -688,12 +810,13 @@
       if (!p) return;
       p.done = !p.done;
       p.skipped = false;
-      addXP(p.pillar, p.done ? 10 : -10);
+      const xpVal = getCommitmentXP(p);
+      addXP(p.pillar, p.done ? xpVal : -xpVal);
       saveState();
       renderPriorities();
       renderPillars();
       renderHeader();
-      showToast(p.done ? `Completed · +10 XP (${p.pillar})` : 'Commitment unchecked');
+      showToast(p.done ? `Completed · +${xpVal} XP${p.recovery ? ' (2× Recovery!)' : ''} (${p.pillar})` : 'Commitment unchecked');
     }
 
     function deletePriority(id) {
@@ -707,32 +830,34 @@
       state.totalXP = Math.max(0, state.totalXP + amount);
       const pillar = state.pillars.find(x => x.name === pillarName);
       if (pillar) {
-        const beforeRank = getRankInfo(pillar.xp, 100).level;
+        const beforeRank = getRankInfo(pillar.xp).level;
         pillar.xp = Math.max(0, pillar.xp + amount);
-        const afterRank = getRankInfo(pillar.xp, 100).level;
+        const afterRank = getRankInfo(pillar.xp).level;
         if (afterRank > beforeRank) {
-          showToast(`${pillarName} ascended to Rank ${romanNumerals[Math.min(afterRank - 1, 9)]}!`);
+          const newInfo = getRankInfo(pillar.xp);
+          showToast(`${pillarName} ascended to ${newInfo.numeral} · ${newInfo.name}!`);
         }
       }
       renderHeader();
     }
-
-    function quickLogPillar(pillarName) {
-      addXP(pillarName, 10);
-      saveState();
-      renderPillars();
-      showToast(`+10 XP logged to ${pillarName}`);
-    }
-
-    function nextQuote() {
-      currentQuoteIdx = (currentQuoteIdx + 1) % stoicQuotes.length;
-      const q = stoicQuotes[currentQuoteIdx];
-      document.getElementById('quoteText').textContent = q.text;
-      document.getElementById('quoteAuthor').innerHTML = `— ${q.author} · <span class="text-bronze/90">${q.source}</span>`;
+    function selectTier(xp) {
+      selectedTierXP = xp;
+      document.querySelectorAll('.tier-btn').forEach(btn => {
+        const active = Number(btn.dataset.tier) === xp;
+        btn.className = active
+          ? 'tier-btn py-2 px-2 rounded-xl border border-bronze bg-bronze text-white text-xs font-semibold transition'
+          : 'tier-btn py-2 px-2 rounded-xl border border-black/10 bg-obsidian text-ivory text-xs font-semibold transition';
+        const span = btn.querySelector('span');
+        if (span) {
+          span.className = active ? 'block text-[10px] font-normal opacity-90' : 'block text-[10px] font-normal text-ash';
+        }
+      });
     }
 
     function openAddModal() {
       const modal = document.getElementById('addModal');
+      selectTier(10);
+      document.getElementById('newRecoveryToggle').checked = false;
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -746,6 +871,7 @@
     function addCommitment() {
       const pillar = document.getElementById('newPillarSelect').value;
       const titleInput = document.getElementById('newHabitTitle');
+      const recovery = document.getElementById('newRecoveryToggle').checked;
       const title = titleInput.value.trim();
       if (!title) {
         showToast('Enter a commitment title first.');
@@ -755,6 +881,8 @@
         id: Date.now(),
         pillar,
         title,
+        baseXP: selectedTierXP,
+        recovery,
         done: false,
         skipped: false
       });
@@ -762,7 +890,14 @@
       saveState();
       closeAddModal();
       renderPriorities();
-      showToast(`Added to ${pillar}`);
+      showToast(`Added to ${pillar} (+${recovery ? selectedTierXP * 2 : selectedTierXP} XP on done)`);
+    }
+
+    function nextQuote() {
+      currentQuoteIdx = (currentQuoteIdx + 1) % stoicQuotes.length;
+      const q = stoicQuotes[currentQuoteIdx];
+      document.getElementById('quoteText').textContent = q.text;
+      document.getElementById('quoteAuthor').innerHTML = `— ${q.author} · <span class="text-bronze/90">${q.source}</span>`;
     }
 
     function setTimerPreset(minutes) {
