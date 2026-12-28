@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="ARETE OS">
   <title>ARETE OS — The Architecture of Your Becoming</title>
-  <!-- Inline Neoclassical Pediment App Icon & Web Manifest for iPhone Home Screen -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23F4F1EA'/%3E%3Crect x='14' y='14' width='152' height='152' rx='28' fill='none' stroke='%235E1228' stroke-width='4' stroke-opacity='0.3'/%3E%3Cg transform='translate(30,34)' fill='none' stroke='%239A6F2D' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M60 8L12 38h96L60 8z'/%3E%3Cpath d='M24 46v44M48 46v44M72 46v44M96 46v44'/%3E%3Cpath d='M10 90h100M4 106h112' stroke='%235E1228'/%3E%3C/g%3E%3C/svg%3E">
+  <!-- Hosted PNG icon for iOS Home Screen (place icon.png in same folder) -->
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22ARETE%20OS%22%2C%22short_name%22%3A%22ARETE%20OS%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F4F1EA%22%2C%22theme_color%22%3A%22%23F7F5F0%22%7D">
 
   <!-- Tailwind CSS -->
@@ -115,8 +115,14 @@
   <div id="welcomeScreen" onclick="dismissWelcome()" class="fixed inset-0 z-[100] bg-[#F4F1EA] flex flex-col items-center justify-center px-6 text-center cursor-pointer">
     <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 42%, rgba(154, 111, 45, 0.14), transparent 58%);"></div>
     <div class="relative z-10 flex flex-col items-center max-w-sm">
-      <div class="animate-rise w-20 h-20 rounded-2xl bg-white/95 border border-bronze/35 shadow-lg shadow-bronze/10 flex items-center justify-center mb-6">
-        <svg class="w-12 h-12 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <div class="animate-rise w-28 h-28 rounded-[26px] bg-white/95 border border-bronze/35 shadow-xl shadow-bronze/15 flex items-center justify-center mb-6 overflow-hidden p-1.5">
+        <img
+          src="Gemini_Generated_Image_9fac360f02f19148.png"
+          alt="ARETE OS Emblem"
+          class="w-full h-full object-contain rounded-[20px]"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <svg style="display:none;" class="w-12 h-12 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3L4 8h16L12 3z" />
           <path d="M6 10v8M10 10v8M14 10v8M18 10v8" />
           <path d="M3 18h18M2 21h20" stroke="#5E1228" />
@@ -139,8 +145,14 @@
   <header class="sticky top-0 z-30 bg-[#F7F5F0]/88 backdrop-blur-lg border-b border-bronze/15 border-t-2 border-t-wine px-4 sm:px-6 py-3">
     <div class="max-w-xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-white border border-bronze/30 shadow-sm flex items-center justify-center">
-          <svg class="w-5 h-5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <div class="w-10 h-10 rounded-xl bg-white border border-bronze/30 shadow-sm flex items-center justify-center overflow-hidden p-0.5 shrink-0">
+          <img
+            src="Gemini_Generated_Image_9fac360f02f19148.png"
+            alt="ARETE OS"
+            class="w-full h-full object-contain rounded-lg"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none;" class="w-5 h-5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3L4 8h16L12 3z" />
             <path d="M6 10v8M10 10v8M14 10v8M18 10v8" />
             <path d="M3 18h18M2 21h20" stroke="#5E1228" />
@@ -410,8 +422,14 @@
     <!-- ==================== TAB 3: COACH ==================== -->
     <section id="tab-coach" class="tab-pane hidden space-y-4">
       <div class="stone-card rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-wine/15 to-bronze/10 border border-bronze/30 flex items-center justify-center shrink-0">
-          <span class="font-serif text-lg text-wine font-bold">Α</span>
+        <div class="w-11 h-11 rounded-2xl bg-white border border-bronze/30 shadow-sm flex items-center justify-center overflow-hidden p-0.5 shrink-0">
+          <img
+            src="Gemini_Generated_Image_9fac360f02f19148.png"
+            alt="ARETE Coach"
+            class="w-full h-full object-contain rounded-xl"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <span style="display:none;" class="font-serif text-lg text-wine font-bold">Α</span>
         </div>
         <div>
           <h2 class="font-serif text-sm tracking-[0.18em] text-ivory uppercase font-semibold">Ask ARETE</h2>
@@ -811,7 +829,6 @@
         if (diffDays > 1) state.streak = 0;
       }
 
-      // Archive previous week XP total on Monday rollover
       const todayDay = new Date().getDay();
       if (todayDay === 1 && state.lastDate) {
         let weekSum = 0;
@@ -1330,6 +1347,14 @@
 
     // === 3:4 DAILY CHRONICLE SHARE CARD (Evolving with Main Tier) ===
     let shareDarkMode = false;
+    const areteLogoImg = new Image();
+    let areteLogoLoaded = false;
+    areteLogoImg.onload = () => {
+      areteLogoLoaded = true;
+      const modal = document.getElementById('shareModal');
+      if (modal && modal.classList.contains('flex')) renderShareCard();
+    };
+    areteLogoImg.src = 'Gemini_Generated_Image_9fac360f02f19148.png';
     function openShareModal() { document.getElementById('shareModal').classList.replace('hidden', 'flex'); renderShareCard(); }
     function closeShareModal() { document.getElementById('shareModal').classList.replace('flex', 'hidden'); }
     function toggleShareTheme() { shareDarkMode = !shareDarkMode; renderShareCard(); }
@@ -1348,11 +1373,21 @@
       bgGrad.addColorStop(0, pal.bgTop); bgGrad.addColorStop(0.55, pal.bgMid); bgGrad.addColorStop(1, pal.bgBot);
       ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
 
+      // Clean radial glow matching RGB to avoid muddy grey interpolation toward transparent black
       const overall = getMainRankInfo();
-      if (!shareDarkMode && overall.bg) {
-        const tierAura = ctx.createRadialGradient(W * 0.5, 308, 30, W * 0.5, 308, 420);
-        tierAura.addColorStop(0, overall.bg); tierAura.addColorStop(1, 'transparent');
-        ctx.save(); ctx.globalAlpha = 0.72; ctx.fillStyle = tierAura; ctx.fillRect(0, 0, W, H); ctx.restore();
+      if (!shareDarkMode) {
+        const hexToRgba = (hex, a) => {
+          const clean = (hex || '#9A6F2D').replace('#', '');
+          const n = parseInt(clean, 16);
+          return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+        };
+        const glowColor = overall.level === 1 ? '#9A6F2D' : (overall.text || '#9A6F2D');
+        const tierAura = ctx.createRadialGradient(W * 0.5, 320, 20, W * 0.5, 320, 440);
+        tierAura.addColorStop(0, hexToRgba(glowColor, overall.level === 1 ? 0.08 : 0.11));
+        tierAura.addColorStop(0.55, hexToRgba(glowColor, 0.03));
+        tierAura.addColorStop(1, hexToRgba(glowColor, 0));
+        ctx.fillStyle = tierAura;
+        ctx.fillRect(0, 0, W, H);
       }
 
       // Outer Frame & Corner Diamonds
@@ -1363,12 +1398,21 @@
         ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 4); ctx.fillRect(-5, -5, 10, 10); ctx.restore();
       });
 
-      // Museum Emblem
-      ctx.save(); ctx.translate(W / 2 - 28, 104); ctx.strokeStyle = pal.accent; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); ctx.moveTo(28, 4); ctx.lineTo(4, 20); ctx.lineTo(52, 20); ctx.closePath(); ctx.stroke();
-      [12, 22, 34, 44].forEach(px => { ctx.beginPath(); ctx.moveTo(px, 26); ctx.lineTo(px, 46); ctx.stroke(); });
-      ctx.beginPath(); ctx.moveTo(4, 46); ctx.lineTo(52, 46); ctx.moveTo(0, 52); ctx.lineTo(56, 52); ctx.stroke();
-      ctx.restore();
+      // Museum Emblem (renders your ARETE OS image when loaded, with vector fallback)
+      if (areteLogoLoaded && areteLogoImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(W / 2 - 44, 86, 88, 88, 18);
+        ctx.clip();
+        ctx.drawImage(areteLogoImg, W / 2 - 44, 86, 88, 88);
+        ctx.restore();
+      } else {
+        ctx.save(); ctx.translate(W / 2 - 28, 104); ctx.strokeStyle = pal.accent; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(28, 4); ctx.lineTo(4, 20); ctx.lineTo(52, 20); ctx.closePath(); ctx.stroke();
+        [12, 22, 34, 44].forEach(px => { ctx.beginPath(); ctx.moveTo(px, 26); ctx.lineTo(px, 46); ctx.stroke(); });
+        ctx.beginPath(); ctx.moveTo(4, 46); ctx.lineTo(52, 46); ctx.moveTo(0, 52); ctx.lineTo(56, 52); ctx.stroke();
+        ctx.restore();
+      }
 
       ctx.textAlign = 'center';
       ctx.fillStyle = pal.text; ctx.font = '700 32px "Cormorant Garamond", Georgia, serif'; ctx.fillText('A R E T E   O S', W / 2, 202);
