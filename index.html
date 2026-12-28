@@ -116,7 +116,7 @@
   <div id="welcomeScreen" onclick="dismissWelcome()" class="fixed inset-0 z-[100] bg-[#F4F1EA] flex flex-col items-center justify-center px-6 text-center cursor-pointer">
     <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 42%, rgba(154, 111, 45, 0.14), transparent 58%);"></div>
     <div class="relative z-10 flex flex-col items-center max-w-sm">
-      <!-- Personalised ARETE Laurel & 'A' Crest -->
+      <!-- Neoclassical Pediment & Pillars Logo -->
       <div class="animate-rise w-20 h-20 rounded-2xl bg-white/95 border border-bronze/35 shadow-lg shadow-bronze/10 flex items-center justify-center mb-6">
         <svg class="w-12 h-12 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3L4 8h16L12 3z" />
@@ -141,7 +141,6 @@
   <header class="sticky top-0 z-30 bg-[#F7F5F0]/88 backdrop-blur-lg border-b border-bronze/15 px-4 sm:px-6 py-3">
     <div class="max-w-xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <!-- Personalised Laurel & Monogram A Crest -->
         <div class="w-9 h-9 rounded-xl bg-white border border-bronze/30 shadow-sm flex items-center justify-center">
           <svg class="w-5 h-5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3L4 8h16L12 3z" />
@@ -158,10 +157,10 @@
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-black/5 shadow-sm text-[11px] font-semibold text-ivory">
           <span class="text-bronze">▲</span>
-          <span id="streakCount">12</span><span class="text-ash font-normal">d</span>
+          <span id="streakCount">0</span><span class="text-ash font-normal">d</span>
         </div>
         <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-bronze/10 border border-bronze/20 text-[11px] font-semibold text-bronze">
-          <span id="headerXP">520</span> <span class="text-[9px] tracking-wider uppercase">XP</span>
+          <span id="headerXP">0</span> <span class="text-[9px] tracking-wider uppercase">XP</span>
         </div>
         <button onclick="openShareModal()" class="w-8 h-8 rounded-full bg-white border border-black/10 hover:border-bronze/40 flex items-center justify-center text-ash hover:text-bronze shadow-sm transition" title="Share Daily Achievement">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -212,18 +211,40 @@
         </div>
       </div>
 
+      <!-- Main Tier Spotlight Card (Home Page) -->
+      <button onclick="switchTab('ranks')" class="w-full text-left stone-card rounded-2xl p-4 sm:p-5 border-2 border-bronze/35 shadow-lg shadow-bronze/10 relative overflow-hidden transition active:scale-[0.99] hover:border-bronze/60">
+        <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-bronze/10 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div id="homeTierBadge" class="w-12 h-12 rounded-2xl border-2 border-bronze/50 bg-obsidian flex flex-col items-center justify-center shrink-0 shadow-sm">
+              <span id="homeTierNumeral" class="font-serif text-lg font-bold text-bronze leading-none">I</span>
+              <span class="text-[8px] uppercase tracking-widest text-ash mt-0.5">Tier</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] uppercase tracking-[0.22em] text-bronze font-semibold">Current Standing</p>
+              <h2 id="homeTierTitle" class="font-serif text-xl sm:text-2xl font-bold text-ivory leading-tight truncate">Tier I · Novice</h2>
+              <p id="homeTierSub" class="text-[11px] text-ash truncate mt-0.5">0 Total XP</p>
+            </div>
+          </div>
+          <span class="text-[10px] uppercase tracking-[0.14em] text-bronze font-semibold shrink-0">Pillars →</span>
+        </div>
+        <div class="relative z-10 mt-3 h-2 w-full rounded-full bg-marble overflow-hidden">
+          <div id="homeTierBar" class="h-full progress-bar-fill rounded-full" style="width: 0%"></div>
+        </div>
+      </button>
+
       <!-- Pathlete-Style 7-Day Path -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
           <h2 class="text-xs uppercase tracking-[0.16em] text-ash font-medium">This Week's Campaign</h2>
-          <span class="text-xs text-bronze font-medium" id="weekProgressText">80% Consistency</span>
+          <span class="text-xs text-bronze font-medium" id="weekProgressText">0% Today</span>
         </div>
         <div class="grid grid-cols-7 gap-1.5 sm:gap-2.5" id="weekPath">
           <!-- Rendered by JS -->
         </div>
       </div>
 
-      <!-- Today's 3 Priorities -->
+      <!-- Today's Priorities -->
       <div class="stone-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between border-b border-black/5 pb-3">
           <div>
@@ -232,7 +253,7 @@
           </div>
           <div class="flex items-center gap-2">
             <button onclick="openShareModal()" class="text-[11px] px-2.5 py-1 rounded-full bg-white border border-bronze/30 text-bronze font-semibold hover:bg-bronze hover:text-white transition active:scale-95">Share</button>
-            <span class="text-xs px-2.5 py-1 rounded-full bg-bronze/10 text-bronze font-semibold" id="completedCount">1 / 3</span>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-bronze/10 text-bronze font-semibold" id="completedCount">0 / 0</span>
             <button onclick="openAddModal()" class="w-7 h-7 rounded-full bg-bronze hover:bg-bronzeDim text-white flex items-center justify-center text-sm font-bold shadow-sm transition active:scale-95" title="Add Commitment">+</button>
           </div>
         </div>
@@ -255,7 +276,7 @@
           </div>
           <div class="flex items-baseline gap-2 mt-1.5">
             <span id="timerDisplay" class="font-serif text-2xl sm:text-3xl text-ivory font-semibold tracking-wider">25:00</span>
-            <span id="timerStatus" class="text-[11px] text-ash">Ready · +25 XP</span>
+            <span id="timerStatus" class="text-[11px] text-ash">Ready · +20 XP</span>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -296,26 +317,41 @@
     <section id="tab-ranks" class="tab-pane hidden space-y-5">
 
       <!-- Overall Ascent Summary -->
-      <div class="stone-card rounded-2xl p-5 space-y-3">
-        <div class="flex items-center justify-between">
+      <div class="stone-card rounded-3xl p-5 sm:p-6 space-y-3.5 border-2 border-bronze/40 shadow-xl shadow-bronze/10 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-bronze/10 blur-2xl pointer-events-none"></div>
+        <div class="relative z-10 flex items-center justify-between gap-3">
           <div>
-            <p class="font-serif text-[11px] tracking-[0.2em] text-bronze uppercase">Current Standing</p>
-            <h2 id="overallTierTitle" class="font-serif text-2xl sm:text-3xl text-ivory mt-1">Stoic Tier II</h2>
-            <p id="overallTierSub" class="text-xs text-ash mt-1">520 XP · 80 XP to Tier III</p>
+            <p class="font-serif text-[11px] tracking-[0.24em] text-bronze uppercase font-semibold">Current Standing</p>
+            <h2 id="overallTierTitle" class="font-serif text-3xl sm:text-[34px] font-bold text-ivory mt-1 leading-none">Tier I · Novice</h2>
+            <p id="overallTierSub" class="text-xs text-ash mt-2">0 Total XP · Avg 0 XP / pillar</p>
           </div>
-          <div class="w-16 h-16 rounded-full border-2 border-bronze/60 bg-obsidian flex flex-col items-center justify-center shadow-inner">
-            <span id="overallTierNumeral" class="font-serif text-lg text-bronze font-bold">II</span>
-            <span class="text-[9px] uppercase tracking-widest text-ash">Rank</span>
+          <div class="w-18 h-18 w-[72px] h-[72px] rounded-full border-2 border-bronze/70 bg-obsidian flex flex-col items-center justify-center shadow-md shrink-0">
+            <span id="overallTierNumeral" class="font-serif text-2xl text-bronze font-bold leading-none">I</span>
+            <span class="text-[9px] uppercase tracking-widest text-ash mt-0.5">Rank</span>
           </div>
         </div>
-        <div class="h-1.5 w-full rounded-full bg-marble overflow-hidden">
-          <div id="overallTierBar" class="h-full progress-bar-fill rounded-full" style="width: 40%"></div>
+        <div class="relative z-10 h-2 w-full rounded-full bg-marble overflow-hidden">
+          <div id="overallTierBar" class="h-full progress-bar-fill rounded-full" style="width: 0%"></div>
         </div>
       </div>
 
       <!-- Five Pillars Progress Cards -->
       <div class="space-y-3" id="pillarsContainer">
         <!-- Populated by JS -->
+      </div>
+
+      <!-- Daily XP Contribution Graph (Last 14 Days) -->
+      <div class="stone-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-serif text-xs tracking-[0.18em] text-ivory uppercase font-semibold">Daily XP Output</h3>
+            <p class="text-[11px] text-ash mt-0.5">Last 14 days · XP earned per day</p>
+          </div>
+          <span id="chartTotalLabel" class="text-[11px] px-2.5 py-1 rounded-full bg-bronze/10 text-bronze font-semibold">0 XP</span>
+        </div>
+        <div id="xpChartContainer" class="w-full">
+          <!-- Rendered by JS -->
+        </div>
       </div>
 
       <!-- Rank Hierarchy & XP Economy Guide (Collapsible) -->
@@ -482,7 +518,7 @@
     </div>
   </div>
 
-  <!-- SETTINGS MODAL (Connects to your Apps Script API later) -->
+  <!-- SETTINGS MODAL (Connects to your Apps Script API) -->
   <div id="settingsModal" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
     <div class="stone-card rounded-2xl w-full max-w-sm p-5 space-y-4">
       <div>
@@ -639,16 +675,78 @@
         numeral: 'VII', name: 'Arete', min: 1850, max: 2500,
         text: '#8A5A00', bg: '#FDF6E3', border: '#D4A037',
         bar: 'linear-gradient(90deg, #A16207 0%, #D9A441 55%, #F0C968 100%)'
-      },
+      }
     ];
+
+    // Unique neoclassical SVG logos with signature colors for each of the 5 pillars
+    const pillarIcons = {
+      AUTARCHY: {
+        color: '#9A6F2D',
+        bg: '#FBF5EA',
+        border: '#E5CFA8',
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8M9 11h6"/></svg>`
+      },
+      SOMA: {
+        color: '#B84A39',
+        bg: '#FDF0EE',
+        border: '#F0C5BE',
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 7-4-14-3 7H2"/></svg>`
+      },
+      SOPHIA: {
+        color: '#1E408A',
+        bg: '#EEF3FB',
+        border: '#C2D3EE',
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6s3-2 10-2 10 2 10 2v13s-3-2-10-2-10 2-10 2V6z"/><path d="M12 4v15"/></svg>`
+      },
+      ATARAXIA: {
+        color: '#0F6E5C',
+        bg: '#ECF7F4',
+        border: '#A7D8CB',
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="2.5"/></svg>`
+      },
+      ERGON: {
+        color: '#6B21A8',
+        bg: '#F5EFF9',
+        border: '#D4BEE6',
+        svg: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>`
+      }
+    };
+
     let selectedTierXP = 10;
     let timerSeconds = 25 * 60;
     let timerInterval = null;
+    let timerEndTime = null;
+    const TIMER_STORAGE_KEY = 'arete_deep_work_timer_v1';
+
+    // Prevents pushing stale/zero local state to cloud before initial pull completes
+    let isBootPullDone = false;
+
+    // Main Tier requires slightly higher average XP per pillar than individual pillar ranks
+    const MAIN_TIER_MULTIPLIER = 1.25;
+
+    function getMainRankInfo(avgXP) {
+      const scaledXP = Math.floor(avgXP / MAIN_TIER_MULTIPLIER);
+      const base = getRankInfo(scaledXP);
+      const currentTier = rankTiers[base.level - 1];
+      const nextMin = Math.ceil(currentTier.max * MAIN_TIER_MULTIPLIER);
+      const currMin = Math.ceil(currentTier.min * MAIN_TIER_MULTIPLIER);
+      const span = Math.max(1, nextMin - currMin);
+      const inLevel = Math.max(0, avgXP - currMin);
+      return {
+        ...base,
+        inLevel,
+        span,
+        pct: base.isMax ? 100 : Math.min(100, Math.round((inLevel / span) * 100)),
+        toNext: base.isMax ? 0 : Math.max(0, nextMin - avgXP)
+      };
+    }
 
     const defaultState = {
       lastDate: new Date().toISOString().slice(0, 10),
+      lastActiveDate: null,
       totalXP: 0,
       streak: 0,
+      dailyXP: {},
       priorities: [],
       weekDays: [
         { day: 'M', status: 'future' },
@@ -699,10 +797,12 @@
 
     let state = loadState();
 
-    function saveState() {
+    function saveState(skipCloud = false) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        pushToCloud();
+        if (!skipCloud && isBootPullDone) {
+          pushToCloud();
+        }
       } catch (err) {
         console.warn('Could not save state:', err);
       }
@@ -713,7 +813,7 @@
     function pushToCloud() {
       const apiUrl = localStorage.getItem('arete_api_url');
       const apiPin = localStorage.getItem('arete_api_pin');
-      if (!apiUrl || !apiPin) return;
+      if (!apiUrl || !apiPin || !isBootPullDone) return;
 
       clearTimeout(_syncTimer);
       _syncTimer = setTimeout(async () => {
@@ -742,7 +842,10 @@
     async function pullFromCloud() {
       const apiUrl = localStorage.getItem('arete_api_url');
       const apiPin = localStorage.getItem('arete_api_pin');
-      if (!apiUrl || !apiPin) return;
+      if (!apiUrl || !apiPin) {
+        isBootPullDone = true;
+        return;
+      }
 
       try {
         const url = `${apiUrl}?pin=${encodeURIComponent(apiPin)}&action=pull&t=${Date.now()}`;
@@ -751,18 +854,14 @@
         if (data && data.ok && data.state) {
           state = Object.assign(JSON.parse(JSON.stringify(defaultState)), data.state);
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          runDailyRollover();
-          renderHeader();
-          renderWeekPath();
-          renderPriorities();
-          renderPillars();
-          renderCheckins();
           const badge = document.getElementById('syncBadge');
           if (badge) badge.textContent = 'Synced to Cloud';
           showToast('Synced from Google Sheets.');
         }
       } catch (err) {
         console.warn('Cloud pull failed:', err);
+      } finally {
+        isBootPullDone = true;
       }
     }
 
@@ -800,9 +899,33 @@
       return p.recovery ? base * 2 : base;
     }
 
-    function runDailyRollover() {
+    function runDailyRollover(skipCloud = false) {
       const todayStr = new Date().toISOString().slice(0, 10);
       if (state.lastDate === todayStr) return;
+
+      // Update streak based on lastActiveDate (Minimum Viable Day rule)
+      if (state.lastActiveDate) {
+        const today = new Date(todayStr + 'T00:00:00');
+        const lastActive = new Date(state.lastActiveDate + 'T00:00:00');
+        const diffDays = Math.round((today - lastActive) / 86400000);
+        if (diffDays > 1) {
+          state.streak = 0;
+        }
+      }
+
+      // Sync 7-day weekDays strip (Mon=0 ... Sun=6)
+      const dayIdx = (new Date().getDay() + 6) % 7;
+      if (Array.isArray(state.weekDays)) {
+        state.weekDays.forEach((d, idx) => {
+          if (idx === dayIdx) {
+            d.status = 'today';
+          } else if (d.status === 'today') {
+            d.status = state.lastActiveDate === state.lastDate ? 'done' : 'missed';
+          } else if (idx > dayIdx) {
+            d.status = 'future';
+          }
+        });
+      }
 
       const todayDay = new Date().getDay();
       const isWeekday = todayDay >= 1 && todayDay <= 5;
@@ -826,7 +949,7 @@
       }, []);
 
       state.lastDate = todayStr;
-      saveState();
+      saveState(skipCloud);
     }
 
     function isPriorityVisibleToday(p) {
@@ -903,12 +1026,29 @@
     }
 
     function renderPillars() {
-      const overall = getRankInfo(Math.floor(state.totalXP / 5));
+      const avgXP = Math.floor(state.totalXP / 5);
+      const avgRank = getMainRankInfo(avgXP);
+      const lowestPillar = [...state.pillars].sort((a, b) => a.xp - b.xp)[0];
+      const lowestRank = getRankInfo(lowestPillar.xp);
+
+      // Flexible gate: weakest pillar cannot be 2 tiers lower than main tier
+      const effectiveLevel = Math.min(avgRank.level, lowestRank.level + 1);
+      const isCapped = avgRank.level > lowestRank.level + 1;
+      const tier = rankTiers[effectiveLevel - 1];
+      const overall = {
+        ...getRankInfo(tier.min),
+        pct: isCapped ? 100 : avgRank.pct,
+        toNext: isCapped
+          ? Math.max(0, rankTiers[lowestRank.level].min - lowestPillar.xp)
+          : avgRank.toNext,
+        isMax: effectiveLevel === rankTiers.length
+      };
+      const nextTier = !overall.isMax ? rankTiers[effectiveLevel] : null;
       document.getElementById('overallTierTitle').textContent = `Tier ${overall.numeral} · ${overall.name}`;
       document.getElementById('overallTierTitle').style.color = overall.text;
       document.getElementById('overallTierSub').textContent = overall.isMax
         ? `${state.totalXP} Total XP · Maximum Rank Reached`
-        : `${state.totalXP} Total XP · Avg ${Math.floor(state.totalXP / 5)} XP / pillar`;
+        : `${state.totalXP} Total XP · Goal: Tier ${nextTier.numeral} (${nextTier.name}) — ${overall.toNext} XP needed`;
       const numEl = document.getElementById('overallTierNumeral');
       numEl.textContent = overall.numeral;
       numEl.style.color = overall.text;
@@ -918,15 +1058,41 @@
       overallBar.style.width = `${overall.pct}%`;
       overallBar.style.background = overall.bar;
 
+      // Sync the prominent Home Page Main Tier Spotlight Card
+      const homeTitle = document.getElementById('homeTierTitle');
+      const homeSub = document.getElementById('homeTierSub');
+      const homeNum = document.getElementById('homeTierNumeral');
+      const homeBadge = document.getElementById('homeTierBadge');
+      const homeBar = document.getElementById('homeTierBar');
+      if (homeTitle && homeSub && homeNum && homeBadge && homeBar) {
+        homeTitle.textContent = `Tier ${overall.numeral} · ${overall.name}`;
+        homeTitle.style.color = overall.text;
+        homeSub.textContent = overall.isMax
+          ? `${state.totalXP} Total XP · Max Rank`
+          : `${state.totalXP} XP · ${overall.toNext} XP to Tier ${nextTier.numeral}`;
+        homeNum.textContent = overall.numeral;
+        homeNum.style.color = overall.text;
+        homeBadge.style.backgroundColor = overall.bg;
+        homeBadge.style.borderColor = overall.border;
+        homeBar.style.width = `${overall.pct}%`;
+        homeBar.style.background = overall.bar;
+      }
+
       const container = document.getElementById('pillarsContainer');
       container.innerHTML = state.pillars.map(p => {
         const info = getRankInfo(p.xp);
+        const icon = pillarIcons[p.name] || { color: info.text, bg: info.bg, border: info.border, svg: '' };
         return `
           <div class="stone-card rounded-2xl p-4 space-y-2.5" style="border-color: ${info.border};">
             <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="font-serif text-sm tracking-[0.14em] text-ivory font-semibold">${p.name}</h3>
-                <p class="text-[11px] text-ash">${p.sub}</p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 shadow-sm" style="color: ${icon.color}; background-color: ${icon.bg}; border-color: ${icon.border};">
+                  ${icon.svg}
+                </div>
+                <div>
+                  <h3 class="font-serif text-sm tracking-[0.14em] text-ivory font-semibold">${p.name}</h3>
+                  <p class="text-[11px] text-ash">${p.sub}</p>
+                </div>
               </div>
               <div class="flex items-center gap-3">
                 <button onclick="quickLogPillar('${p.name}')" class="text-[11px] px-2.5 py-1 rounded-full bg-obsidian border border-black/10 text-bronze font-semibold hover:bg-bronze hover:text-white transition active:scale-95">
@@ -952,6 +1118,82 @@
           <p class="text-[10px] text-ash mt-0.5 leading-tight">${tag}</p>
         </div>
       `).join('');
+
+      renderXPChart();
+    }
+
+    function renderXPChart() {
+      const container = document.getElementById('xpChartContainer');
+      const totalLabel = document.getElementById('chartTotalLabel');
+      if (!container) return;
+
+      const map = state.dailyXP || {};
+      const days = [];
+      const today = new Date();
+      for (let i = 13; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        days.push({
+          key,
+          label: d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
+          shortDay: d.toLocaleDateString('en-IN', { weekday: 'narrow' }),
+          xp: Math.max(0, Number(map[key]) || 0),
+          isToday: i === 0
+        });
+      }
+
+      const sum14 = days.reduce((acc, d) => acc + d.xp, 0);
+      if (totalLabel) totalLabel.textContent = `${sum14} XP`;
+
+      const maxXP = Math.max(50, ...days.map(d => d.xp));
+      const yMax = Math.ceil(maxXP / 25) * 25;
+      const midY = Math.round(yMax / 2);
+
+      const barsHtml = days.map(d => {
+        const heightPct = d.xp > 0 ? Math.max(6, Math.round((d.xp / yMax) * 100)) : 2;
+        const barBg = d.isToday
+          ? 'linear-gradient(180deg, #C49A52 0%, #7A561F 100%)'
+          : d.xp > 0
+            ? 'linear-gradient(180deg, #9A6F2D 0%, #B88D48 100%)'
+            : '#E5E0D5';
+        return `
+          <div class="flex-1 flex flex-col items-center justify-end h-full group relative" title="${d.label}: ${d.xp} XP">
+            <span class="absolute -top-5 text-[9px] font-semibold text-bronze opacity-0 group-hover:opacity-100 transition pointer-events-none whitespace-nowrap">${d.xp}</span>
+            <div class="w-full max-w-[16px] rounded-t-md transition-all duration-300" style="height: ${heightPct}%; background: ${barBg};"></div>
+          </div>
+        `;
+      }).join('');
+
+      const xLabelsHtml = days.map((d, idx) => {
+        const showNum = idx % 2 === 1 || d.isToday;
+        return `
+          <div class="flex-1 text-center">
+            <span class="block text-[9px] ${d.isToday ? 'text-bronze font-bold' : 'text-ash'} leading-none">${d.shortDay}</span>
+            <span class="block text-[8px] ${d.isToday ? 'text-bronze font-semibold' : 'text-ash/70'} mt-0.5">${showNum ? d.key.slice(8) : ''}</span>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="flex items-stretch gap-2 h-36 pt-4">
+          <div class="flex flex-col justify-between text-right text-[9px] text-ash pr-1 shrink-0 w-8 select-none">
+            <span>${yMax}</span>
+            <span>${midY}</span>
+            <span>0</span>
+          </div>
+          <div class="flex-1 flex flex-col">
+            <div class="flex-1 relative flex items-end gap-1 border-l border-b border-black/10 px-1 pt-1">
+              <div class="absolute inset-x-0 top-0 border-t border-dashed border-black/5 pointer-events-none"></div>
+              <div class="absolute inset-x-0 top-1/2 border-t border-dashed border-black/5 pointer-events-none"></div>
+              ${barsHtml}
+            </div>
+            <div class="flex items-start gap-1 px-1 pt-1.5">
+              ${xLabelsHtml}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderCheckins() {
@@ -989,6 +1231,13 @@
       });
     }
 
+    function quickLogPillar(pillarName) {
+      addXP(pillarName, 10);
+      saveState();
+      renderPillars();
+      showToast(`Logged +10 XP (${pillarName})`);
+    }
+
     function togglePriority(id) {
       const p = state.priorities.find(x => x.id === id);
       if (!p) return;
@@ -1012,6 +1261,9 @@
 
     function addXP(pillarName, amount) {
       state.totalXP = Math.max(0, state.totalXP + amount);
+      const todayKey = new Date().toISOString().slice(0, 10);
+      if (!state.dailyXP || typeof state.dailyXP !== 'object') state.dailyXP = {};
+      state.dailyXP[todayKey] = Math.max(0, (Number(state.dailyXP[todayKey]) || 0) + amount);
       const pillar = state.pillars.find(x => x.name === pillarName);
       if (pillar) {
         const beforeRank = getRankInfo(pillar.xp).level;
@@ -1022,8 +1274,32 @@
           showToast(`${pillarName} ascended to ${newInfo.numeral} · ${newInfo.name}!`);
         }
       }
+
+      // Minimum Viable Day Streak Rule: any positive XP contribution keeps the streak alive
+      if (amount > 0) {
+        const todayStr = new Date().toISOString().slice(0, 10);
+        if (state.lastActiveDate !== todayStr) {
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          const yesterdayStr = yesterday.toISOString().slice(0, 10);
+
+          if (state.lastActiveDate === yesterdayStr) {
+            state.streak = (state.streak || 0) + 1;
+          } else {
+            state.streak = 1;
+          }
+          state.lastActiveDate = todayStr;
+
+          const dayIdx = (new Date().getDay() + 6) % 7;
+          if (state.weekDays && state.weekDays[dayIdx]) {
+            state.weekDays[dayIdx].status = 'done';
+            renderWeekPath();
+          }
+        }
+      }
       renderHeader();
     }
+
     function selectTier(xp) {
       selectedTierXP = xp;
       document.querySelectorAll('.tier-btn').forEach(btn => {
@@ -1093,11 +1369,15 @@
         clearInterval(timerInterval);
         timerInterval = null;
       }
+      timerEndTime = null;
+      localStorage.removeItem(TIMER_STORAGE_KEY);
       timerPresetMinutes = minutes;
       timerSeconds = minutes * 60;
       updateTimerDisplay();
+      const xpMap = { 15: 10, 25: 20, 50: 35 };
+      const rewardXP = xpMap[minutes] || minutes;
       document.getElementById('timerBtn').textContent = 'Start';
-      document.getElementById('timerStatus').textContent = `Ready · +${minutes} XP`;
+      document.getElementById('timerStatus').textContent = `Ready · +${rewardXP} XP`;
       document.querySelectorAll('.preset-btn').forEach(btn => {
         const isActive = Number(btn.dataset.min) === minutes;
         btn.className = isActive
@@ -1112,44 +1392,96 @@
       document.getElementById('timerDisplay').textContent = `${m}:${s}`;
     }
 
+    function finishTimerSession() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerEndTime = null;
+      localStorage.removeItem(TIMER_STORAGE_KEY);
+      timerSeconds = timerPresetMinutes * 60;
+      updateTimerDisplay();
+      document.getElementById('timerBtn').textContent = 'Start';
+      document.getElementById('timerStatus').textContent = 'Complete!';
+      const xpMap = { 15: 10, 25: 20, 50: 35 };
+      const rewardXP = xpMap[timerPresetMinutes] || timerPresetMinutes;
+      addXP('SOPHIA', rewardXP);
+      saveState();
+      renderPillars();
+      showToast(`Deep Work Complete · +${rewardXP} XP (SOPHIA)`);
+    }
+
+    function tickTimer() {
+      if (!timerEndTime) return;
+      const remaining = Math.max(0, Math.ceil((timerEndTime - Date.now()) / 1000));
+      timerSeconds = remaining;
+      updateTimerDisplay();
+      if (remaining <= 0) {
+        finishTimerSession();
+      }
+    }
+
     function toggleTimer() {
       const btn = document.getElementById('timerBtn');
       const status = document.getElementById('timerStatus');
       if (timerInterval) {
+        // Pause and keep exact remaining seconds
+        tickTimer();
         clearInterval(timerInterval);
         timerInterval = null;
+        timerEndTime = null;
+        localStorage.removeItem(TIMER_STORAGE_KEY);
         btn.textContent = 'Resume';
         status.textContent = 'Paused';
         return;
       }
+      timerEndTime = Date.now() + timerSeconds * 1000;
+      localStorage.setItem(TIMER_STORAGE_KEY, JSON.stringify({
+        endTime: timerEndTime,
+        preset: timerPresetMinutes
+      }));
       btn.textContent = 'Pause';
       status.textContent = 'Focusing...';
-      timerInterval = setInterval(() => {
-        timerSeconds--;
-        updateTimerDisplay();
-        if (timerSeconds <= 0) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          timerSeconds = timerPresetMinutes * 60;
-          updateTimerDisplay();
-          btn.textContent = 'Start';
-          status.textContent = 'Complete!';
-          addXP('SOPHIA', timerPresetMinutes);
-          saveState();
-          renderPillars();
-          showToast(`Deep Work Complete · +${timerPresetMinutes} XP (SOPHIA)`);
-        }
-      }, 1000);
+      tickTimer();
+      timerInterval = setInterval(tickTimer, 1000);
     }
 
     function resetTimer() {
       clearInterval(timerInterval);
       timerInterval = null;
+      timerEndTime = null;
+      localStorage.removeItem(TIMER_STORAGE_KEY);
       timerSeconds = timerPresetMinutes * 60;
       updateTimerDisplay();
+      const xpMap = { 15: 10, 25: 20, 50: 35 };
+      const rewardXP = xpMap[timerPresetMinutes] || timerPresetMinutes;
       document.getElementById('timerBtn').textContent = 'Start';
-      document.getElementById('timerStatus').textContent = `Ready · +${timerPresetMinutes} XP`;
+      document.getElementById('timerStatus').textContent = `Ready · +${rewardXP} XP`;
     }
+
+    function restoreRunningTimer() {
+      try {
+        const raw = localStorage.getItem(TIMER_STORAGE_KEY);
+        if (!raw) return;
+        const saved = JSON.parse(raw);
+        if (!saved || !saved.endTime) return;
+        timerPresetMinutes = Number(saved.preset) || 25;
+        timerEndTime = Number(saved.endTime);
+        document.getElementById('timerBtn').textContent = 'Pause';
+        document.getElementById('timerStatus').textContent = 'Focusing...';
+        tickTimer();
+        if (timerEndTime) {
+          timerInterval = setInterval(tickTimer, 1000);
+        }
+      } catch (err) {
+        console.warn('Could not restore timer:', err);
+      }
+    }
+
+    // Re-sync the countdown immediately whenever you unlock your iPhone or return to the tab
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && timerEndTime) {
+        tickTimer();
+      }
+    });
 
     function openFrictionModal(id) {
       state.activeFrictionId = id;
@@ -1309,11 +1641,17 @@
       modal.classList.remove('flex');
     }
 
-    function saveSettings() {
+    async function saveSettings() {
       localStorage.setItem('arete_api_url', document.getElementById('apiUrlInput').value.trim());
       localStorage.setItem('arete_api_pin', document.getElementById('apiPinInput').value.trim());
       closeSettings();
-      pullFromCloud();
+      await pullFromCloud();
+      runDailyRollover(true);
+      renderHeader();
+      renderWeekPath();
+      renderPriorities();
+      renderPillars();
+      renderCheckins();
       showToast('Cloud sync settings saved.');
     }
 
@@ -1377,68 +1715,169 @@
       const ctx = canvas.getContext('2d');
       const W = 1080, H = 1920;
 
-      // Theme palettes (Alabaster Light / Obsidian Dark)
       const pal = shareDarkMode
-        ? { bgTop: '#161513', bgBot: '#0D0C0B', card: 'rgba(255,255,255,0.06)', border: 'rgba(196,154,82,0.35)', text: '#F5F1E8', sub: '#A39E93', accent: '#C49A52' }
-        : { bgTop: '#FAF8F3', bgBot: '#ECE6DA', card: 'rgba(255,255,255,0.88)', border: 'rgba(154,111,45,0.28)', text: '#1E1D1B', sub: '#6B6861', accent: '#9A6F2D' };
+        ? {
+            bgTop: '#161412',
+            bgMid: '#110F0D',
+            bgBot: '#090807',
+            card: 'rgba(255,255,255,0.05)',
+            cardSolid: '#1A1714',
+            border: 'rgba(212,175,102,0.34)',
+            borderSoft: 'rgba(255,255,255,0.09)',
+            text: '#F6F2E9',
+            sub: '#A69F92',
+            accent: '#D4AF66',
+            accentDim: '#8F6F32',
+            barTrack: 'rgba(255,255,255,0.09)'
+          }
+        : {
+            bgTop: '#FCFBF8',
+            bgMid: '#F5F1E8',
+            bgBot: '#E8E0D1',
+            card: 'rgba(255,255,255,0.82)',
+            cardSolid: '#FFFFFF',
+            border: 'rgba(154,111,45,0.28)',
+            borderSoft: 'rgba(30,29,27,0.08)',
+            text: '#1E1D1B',
+            sub: '#6B6861',
+            accent: '#9A6F2D',
+            accentDim: '#C49A52',
+            barTrack: 'rgba(30,29,27,0.08)'
+          };
 
-      // Background gradient
+      // 1. Background gradient & ambient architectural glow
       const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
       bgGrad.addColorStop(0, pal.bgTop);
+      bgGrad.addColorStop(0.55, pal.bgMid);
       bgGrad.addColorStop(1, pal.bgBot);
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle bronze glow
-      const glow = ctx.createRadialGradient(W * 0.5, H * 0.25, 40, W * 0.5, H * 0.25, 620);
-      glow.addColorStop(0, shareDarkMode ? 'rgba(196,154,82,0.16)' : 'rgba(154,111,45,0.14)');
-      glow.addColorStop(1, 'transparent');
-      ctx.fillStyle = glow;
+      const topGlow = ctx.createRadialGradient(W * 0.5, 430, 20, W * 0.5, 430, 560);
+      topGlow.addColorStop(0, shareDarkMode ? 'rgba(212,175,102,0.16)' : 'rgba(154,111,45,0.13)');
+      topGlow.addColorStop(1, 'transparent');
+      ctx.fillStyle = topGlow;
       ctx.fillRect(0, 0, W, H);
 
-      // Frame border
+      // Subtle concentric classical halo behind hero XP
+      ctx.save();
       ctx.strokeStyle = pal.border;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(56, 56, W - 112, H - 112);
+      ctx.globalAlpha = 0.28;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(W / 2, 540, 260, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.globalAlpha = 0.16;
+      ctx.beginPath();
+      ctx.arc(W / 2, 540, 320, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
 
-      // Header Emblem & Brand
-      ctx.textAlign = 'center';
+      // 2. Outer double border frame with corner diamonds
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(48, 48, W - 96, H - 96);
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.5;
+      ctx.strokeRect(62, 62, W - 124, H - 124);
+      ctx.globalAlpha = 1;
+
+      const corners = [[48, 48], [W - 48, 48], [48, H - 48], [W - 48, H - 48]];
       ctx.fillStyle = pal.accent;
-      ctx.font = '600 30px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('A R E T E   O S', W / 2, 175);
+      corners.forEach(([cx, cy]) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillRect(-5, -5, 10, 10);
+        ctx.restore();
+      });
+
+      // 3. Top Header: Neoclassical Pediment & Pillars Emblem
+      ctx.save();
+      ctx.translate(W / 2 - 28, 108);
+      ctx.strokeStyle = pal.accent;
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      // Pediment triangle
+      ctx.beginPath();
+      ctx.moveTo(28, 4);
+      ctx.lineTo(4, 20);
+      ctx.lineTo(52, 20);
+      ctx.closePath();
+      ctx.stroke();
+      // 4 columns
+      [12, 22, 34, 44].forEach(px => {
+        ctx.beginPath();
+        ctx.moveTo(px, 26);
+        ctx.lineTo(px, 46);
+        ctx.stroke();
+      });
+      // Base steps
+      ctx.beginPath();
+      ctx.moveTo(4, 46);
+      ctx.lineTo(52, 46);
+      ctx.moveTo(0, 52);
+      ctx.lineTo(56, 52);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = pal.text;
+      ctx.font = '700 32px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText('A R E T E   O S', W / 2, 208);
 
       const dateStr = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
       ctx.fillStyle = pal.sub;
-      ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(dateStr, W / 2, 228);
+      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(dateStr, W / 2, 246);
 
-      // Overall Rank Pill
-      const overall = getRankInfo(Math.floor(state.totalXP / 5));
+      // 4. Overall Rank Pill (with generous vertical breathing room)
+      const avgRank = getMainRankInfo(Math.floor(state.totalXP / 5));
+      const lowestPillar = [...state.pillars].sort((a, b) => a.xp - b.xp)[0];
+      const lowestRank = getRankInfo(lowestPillar.xp);
+      const effectiveLevel = Math.min(avgRank.level, lowestRank.level + 1);
+      const overall = getRankInfo(rankTiers[effectiveLevel - 1].min);
+
       ctx.fillStyle = pal.card;
       ctx.strokeStyle = pal.border;
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(W / 2 - 220, 290, 440, 74, 37);
+      ctx.roundRect(W / 2 - 235, 290, 470, 68, 34);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = pal.accent;
-      ctx.font = '700 28px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(`TIER ${overall.numeral}  ·  ${overall.name.toUpperCase()}`, W / 2, 338);
+      ctx.font = '700 27px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(`TIER ${overall.numeral}  ·  ${overall.name.toUpperCase()}`, W / 2, 334);
 
-      // Hero Stats (XP Earned Today / Streak / Honoured)
+      // 5. Hero Metric: XP Earned Today
       const visible = state.priorities.filter(isPriorityVisibleToday);
       const doneList = visible.filter(p => p.done);
-      const todayXP = doneList.reduce((sum, p) => sum + getCommitmentXP(p), 0);
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayXP = Math.max(
+        doneList.reduce((sum, p) => sum + getCommitmentXP(p), 0),
+        Number((state.dailyXP && state.dailyXP[todayKey]) || 0)
+      );
 
       ctx.fillStyle = pal.text;
-      ctx.font = '700 185px "Cormorant Garamond", Georgia, serif';
-      ctx.fillText(`+${todayXP}`, W / 2, 600);
-      ctx.fillStyle = pal.accent;
-      ctx.font = '600 26px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('XP EARNED TODAY', W / 2, 656);
+      ctx.font = '700 176px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(`+${todayXP}`, W / 2, 560);
 
-      // 3-Column Metrics Strip
+      ctx.fillStyle = pal.accent;
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('DAILY XP EARNED', W / 2, 610);
+
+      // Thin divider ornament
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 90, 646);
+      ctx.lineTo(W / 2 + 90, 646);
+      ctx.stroke();
+
+      // 6. 3-Column Metrics Strip
       const metrics = [
         { label: 'STREAK', value: `${state.streak}d` },
         { label: 'HONOURED', value: `${doneList.length}/${visible.length}` },
@@ -1446,73 +1885,159 @@
       ];
       ctx.fillStyle = pal.card;
       ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(100, 740, W - 200, 170, 28);
+      ctx.roundRect(104, 686, W - 208, 152, 26);
       ctx.fill();
       ctx.stroke();
 
       metrics.forEach((m, i) => {
-        const cx = 100 + ((W - 200) / 3) * (i + 0.5);
+        const cx = 104 + ((W - 208) / 3) * (i + 0.5);
+        if (i > 0) {
+          ctx.strokeStyle = pal.borderSoft;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(104 + ((W - 208) / 3) * i, 718);
+          ctx.lineTo(104 + ((W - 208) / 3) * i, 806);
+          ctx.stroke();
+        }
+        ctx.textAlign = 'center';
         ctx.fillStyle = pal.text;
         ctx.font = '700 54px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(m.value, cx, 825);
+        ctx.fillText(m.value, cx, 764);
         ctx.fillStyle = pal.sub;
-        ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(m.label, cx, 868);
+        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(m.label, cx, 804);
       });
 
-      // Completed Commitments List
+      // 7. 5-Pillar Mini Progress Strip (Visual Telemetry)
+      const pillarBarColors = {
+        AUTARCHY: '#9A6F2D',
+        SOMA: '#B84A39',
+        SOPHIA: '#1E408A',
+        ATARAXIA: '#0F6E5C',
+        ERGON: '#6B21A8'
+      };
       ctx.textAlign = 'left';
       ctx.fillStyle = pal.accent;
-      ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('COMMITMENTS HONOURED', 110, 1020);
+      ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('PILLAR ARCHITECTURE', 112, 902);
 
-      const maxShow = 5;
-      if (doneList.length === 0) {
+      ctx.fillStyle = pal.card;
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(104, 922, W - 208, 224, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      state.pillars.forEach((p, idx) => {
+        const info = getRankInfo(p.xp);
+        const rowY = 964 + idx * 38;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = pal.text;
+        ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(p.name, 134, rowY);
+
+        // Track
+        const trackX = 310;
+        const trackW = 480;
+        ctx.fillStyle = pal.barTrack;
+        ctx.beginPath();
+        ctx.roundRect(trackX, rowY - 12, trackW, 11, 6);
+        ctx.fill();
+
+        // Fill
+        const fillW = Math.max(p.xp > 0 ? 18 : 0, Math.round((info.pct / 100) * trackW));
+        if (fillW > 0) {
+          ctx.fillStyle = pillarBarColors[p.name] || pal.accent;
+          ctx.beginPath();
+          ctx.roundRect(trackX, rowY - 12, fillW, 11, 6);
+          ctx.fill();
+        }
+
+        // Right-aligned XP & numeral
+        ctx.textAlign = 'right';
         ctx.fillStyle = pal.sub;
-        ctx.font = 'italic 34px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText('“Begin with one promise kept to yourself.”', 110, 1095);
+        ctx.font = '600 17px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${info.numeral}  ·  ${p.xp} XP`, W - 134, rowY);
+      });
+
+      // 8. Commitments Honoured Section (Clean non-overlapping rows)
+      ctx.textAlign = 'left';
+      ctx.fillStyle = pal.accent;
+      ctx.font = '700 19px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('COMMITMENTS HONOURED', 112, 1212);
+
+      const maxShow = 4;
+      if (doneList.length === 0) {
+        ctx.fillStyle = pal.card;
+        ctx.strokeStyle = pal.border;
+        ctx.beginPath();
+        ctx.roundRect(104, 1232, W - 208, 92, 20);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = pal.sub;
+        ctx.font = 'italic 30px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('“Begin with one promise kept to yourself.”', W / 2, 1288);
       } else {
         doneList.slice(0, maxShow).forEach((p, idx) => {
-          const y = 1070 + idx * 84;
+          const cardY = 1232 + idx * 78;
           ctx.fillStyle = pal.card;
           ctx.strokeStyle = pal.border;
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
-          ctx.roundRect(100, y - 42, W - 200, 68, 18);
+          ctx.roundRect(104, cardY, W - 208, 64, 16);
           ctx.fill();
           ctx.stroke();
 
+          ctx.textAlign = 'left';
           ctx.fillStyle = pal.accent;
-          ctx.font = '700 24px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText('✓', 132, y + 2);
+          ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText('✓', 132, cardY + 40);
 
           ctx.fillStyle = pal.text;
-          ctx.font = '500 26px "Plus Jakarta Sans", sans-serif';
+          ctx.font = '500 23px "Plus Jakarta Sans", sans-serif';
           const shortTitle = p.title.length > 34 ? p.title.slice(0, 34) + '…' : p.title;
-          ctx.fillText(shortTitle, 174, y + 2);
+          ctx.fillText(shortTitle, 174, cardY + 40);
 
           ctx.textAlign = 'right';
           ctx.fillStyle = pal.accent;
-          ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
-          ctx.fillText(`+${getCommitmentXP(p)} XP`, W - 132, y + 1);
-          ctx.textAlign = 'left';
+          ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`+${getCommitmentXP(p)} XP`, W - 132, cardY + 39);
         });
+
+        if (doneList.length > maxShow) {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = pal.sub;
+          ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(`+ ${doneList.length - maxShow} more honoured today`, W / 2, 1232 + maxShow * 78 + 20);
+        }
       }
 
-      // Bottom Stoic Maxim
+      // 9. Bottom Stoic Maxim & Signature Footer (Strictly anchored well below commitments)
+      ctx.strokeStyle = pal.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 140, 1598);
+      ctx.lineTo(W / 2 + 140, 1598);
+      ctx.stroke();
+
       const q = stoicQuotes[currentQuoteIdx];
       ctx.textAlign = 'center';
       ctx.fillStyle = pal.text;
-      ctx.font = 'italic 600 36px "Cormorant Garamond", Georgia, serif';
-      wrapText(ctx, q.text, W / 2, 1620, W - 240, 48);
+      ctx.font = 'italic 600 32px "Cormorant Garamond", Georgia, serif';
+      wrapText(ctx, q.text, W / 2, 1656, W - 260, 44);
 
       ctx.fillStyle = pal.sub;
-      ctx.font = '500 22px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText(`— ${q.author}`, W / 2, 1745);
+      ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`— ${q.author}`, W / 2, 1762);
 
       ctx.fillStyle = pal.accent;
-      ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('PROJECT ARETE · 2027 CAMPAIGN', W / 2, 1815);
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('PROJECT ARETE  ·  365-DAY DISCIPLINE OS', W / 2, 1824);
     }
 
     function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -1541,15 +2066,28 @@
       showToast('Story card downloaded — ready to share!');
     }
 
-    // Initialize
-    window.addEventListener('DOMContentLoaded', () => {
-      runDailyRollover();
+    // Initialize: Render local cache instantly, then pull cloud BEFORE rollover
+    window.addEventListener('DOMContentLoaded', async () => {
       renderHeader();
       renderWeekPath();
       renderPriorities();
       renderPillars();
       renderCheckins();
-      pullFromCloud();
+
+      // 1. Pull latest truth from Google Sheets BEFORE allowing rollover or push
+      await pullFromCloud();
+
+      // 2. Now run daily rollover safely without pushing back stale state
+      runDailyRollover(true);
+
+      // 3. Re-render UI with synced & rolled-over state
+      renderHeader();
+      renderWeekPath();
+      renderPriorities();
+      renderPillars();
+      renderCheckins();
+      restoreRunningTimer();
+
       // Auto-fade the welcome screen after 2.2s
       setTimeout(dismissWelcome, 2200);
     });
